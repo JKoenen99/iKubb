@@ -6,6 +6,9 @@
 > een gratis Apple ID mag je maar drie eigen apps tegelijk hebben. De
 > repo en de map heten nog `iKubb` tot je de GitHub-repo hernoemt.
 
+Met een betaald account kan het ook via TestFlight:
+[`TESTFLIGHT.md`](TESTFLIGHT.md).
+
 Route zonder betaald developeraccount: bouwen op je Mac met Xcode en een
 gratis Apple ID. Eén keer instellen, daarna bijwerken met één commando.
 

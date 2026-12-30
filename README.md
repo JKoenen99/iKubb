@@ -132,6 +132,8 @@ in [CHANGELOG.md](CHANGELOG.md).
   (replay-based: undo and throw edits fall out for free)
 - `test/` — widget tests; `packages/scoring_engine/test/` — engine tests
 - `tool/ios.sh` — build and install on your iPhone and iPad
+- `tool/testflight.sh` — build, sign and upload to TestFlight
+  ([docs/TESTFLIGHT.md](docs/TESTFLIGHT.md))
 - `supabase/migrations/` — the feedback table (append-only)
 - `docs/` — current docs and dated reports ([index](docs/README.md))
 - `SPEC.md` — the product spec: what is built and what is planned

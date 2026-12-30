@@ -4,6 +4,14 @@ Versies volgen `MAJOR.MINOR.PATCH+BUILD` uit `pubspec.yaml`; de regels
 staan in `AGENTS.md`. De app toont de versie en
 commit onderaan Settings.
 
+## 0.5.1 (9)
+
+- **Klaar voor TestFlight**: `tool/testflight.sh` bouwt en ondertekent
+  Kaato voor de App Store en vraagt daarna of het mag uploaden. De
+  eenmalige stappen bij Apple staan in `docs/TESTFLIGHT.md`. Aan de app
+  zelf verandert niets. Build 8 hoort bij de branch met de nieuwe
+  Home-illustratie.
+
 ## 0.5.0 (7)
 
 - **Nieuwe illustratie op Home**: Kaato aan de werkbank, kegels aan het

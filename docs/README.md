@@ -15,6 +15,7 @@ dat hier beschreven staat, werkt het document bij in dezelfde branch.
 | [`../SPEC.md`](../SPEC.md) | Productspecificatie: wat gebouwd is en wat gepland staat |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | Wat er per versie veranderd is |
 | [`IOS_DEVICE_TESTING.md`](IOS_DEVICE_TESTING.md) | De app op je iPhone en iPad zetten, branches uitproberen, versieregels |
+| [`TESTFLIGHT.md`](TESTFLIGHT.md) | Een build naar TestFlight sturen, met de eenmalige stappen bij Apple |
 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | De designsystem-pagina als Storybook, een component toevoegen |
 | [`INPUTS.md`](INPUTS.md) | Eén recept voor velden, keuzes, segmentknop en chips |
 | [`WOOD_PALETTE.md`](WOOD_PALETTE.md) | De houtkleuren, hun rollen en contrastwaarden; nachtgroenen in donker |
