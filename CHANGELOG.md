@@ -8,9 +8,12 @@ commit onderaan Settings.
 
 - **Klaar voor TestFlight**: `tool/testflight.sh` bouwt en ondertekent
   Kaato voor de App Store en vraagt daarna of het mag uploaden. De
-  eenmalige stappen bij Apple staan in `docs/TESTFLIGHT.md`. Aan de app
-  zelf verandert niets. Build 8 hoort bij de branch met de nieuwe
-  Home-illustratie.
+  eenmalige stappen bij Apple staan in `docs/TESTFLIGHT.md`. Build 8
+  hoort bij de branch met de nieuwe Home-illustratie.
+- **Nieuwe bundel-ID**: `nl.jasperkoenen.numberkubb`, neutraal zodat de
+  naam van de app nog kan veranderen. Op je iPhone en iPad verschijnt
+  Kaato als nieuwe app, zonder je oude spelgeschiedenis; de vorige app
+  blijft staan tot je hem verwijdert.
 
 ## 0.5.0 (7)
 

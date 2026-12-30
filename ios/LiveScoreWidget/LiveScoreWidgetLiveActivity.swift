@@ -13,7 +13,7 @@ struct LiveActivitiesAppAttributes: ActivityAttributes, Identifiable {
   var id = UUID()
 }
 
-private let sharedDefault = UserDefaults(suiteName: "group.nl.jasperkoenen.kaato")!
+private let sharedDefault = UserDefaults(suiteName: "group.nl.jasperkoenen.numberkubb")!
 
 private struct ScoreData {
   let names: [String]

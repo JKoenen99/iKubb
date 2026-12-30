@@ -1,10 +1,10 @@
 # Kaato testen op je eigen iPhone en iPad
 
-> Sinds 0.4.0 heet de app Kaato met bundel-ID `nl.jasperkoenen.kaato`.
-> De eerste `tool/ios.sh` daarna maakt het nieuwe profiel zelf aan en
-> zet Kaato als nieuwe app op je toestel. Verwijder de oude iKubb-app; met
-> een gratis Apple ID mag je maar drie eigen apps tegelijk hebben. De
-> repo en de map heten nog `iKubb` tot je de GitHub-repo hernoemt.
+> Sinds 0.5.1 is de bundel-ID `nl.jasperkoenen.numberkubb` (was
+> `nl.jasperkoenen.kaato`). `tool/ios.sh` zet Kaato daardoor als nieuwe
+> app naast de oude, zonder je oude spelgeschiedenis. Verwijder de oude
+> pas als je die niet meer nodig hebt. De repo en de map heten nog `iKubb`
+> tot je de GitHub-repo hernoemt.
 
 Met een betaald account kan het ook via TestFlight:
 [`TESTFLIGHT.md`](TESTFLIGHT.md).

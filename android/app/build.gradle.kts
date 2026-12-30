@@ -19,7 +19,7 @@ fun signingValue(key: String): String? =
 val hasReleaseKeystore = signingValue("storeFile") != null
 
 android {
-    namespace = "nl.jasperkoenen.kaato"
+    namespace = "nl.jasperkoenen.numberkubb"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "nl.jasperkoenen.kaato"
+        applicationId = "nl.jasperkoenen.numberkubb"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

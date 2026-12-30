@@ -13,7 +13,7 @@ LiveScore createLiveScore() => _LiveScoreIos();
 /// background. Requires the LiveScoreWidget extension target — see
 /// docs/LIVE_ACTIVITY_SETUP.md; without it every call fails quietly.
 class _LiveScoreIos implements LiveScore {
-  static const _appGroupId = 'group.nl.jasperkoenen.kaato';
+  static const _appGroupId = 'group.nl.jasperkoenen.numberkubb';
 
   final _plugin = LiveActivities();
   bool _initialized = false;

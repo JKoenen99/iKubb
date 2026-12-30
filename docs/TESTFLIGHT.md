@@ -17,11 +17,13 @@ blijft `tool/ios.sh` handiger ([`IOS_DEVICE_TESTING.md`](IOS_DEVICE_TESTING.md))
    `DEVELOPMENT_TEAM` in `ios/Runner.xcodeproj/project.pbxproj` aangepast
    en gecommit. Tot die tijd werkt `tool/testflight.sh --team <ID>`.
 3. **Bundel-ID**: [Identifiers](https://developer.apple.com/account/resources/identifiers/list),
-   plus, App IDs, App, *Explicit*: `nl.jasperkoenen.kaato`. Geen
+   plus, App IDs, App, *Explicit*: `nl.jasperkoenen.numberkubb`. Geen
    capabilities nodig. Na de eerste upload ligt dit ID vast voor deze app.
+   Het is bewust neutraal: de naam `Kaato` is nog een werknaam en kan
+   later veranderen, dit ID niet.
 4. **App-record**: [App Store Connect](https://appstoreconnect.apple.com/apps),
    plus, New App. Platform iOS, naam `Kaato`, primaire taal naar keuze,
-   bundel-ID `nl.jasperkoenen.kaato`, SKU `kaato`. De naam moet uniek zijn
+   bundel-ID `nl.jasperkoenen.numberkubb`, SKU `numberkubb`. De naam moet uniek zijn
    in de App Store en is later nog te wijzigen.
 
 ## Een build uploaden
