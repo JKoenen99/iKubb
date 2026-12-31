@@ -4,7 +4,10 @@ Versies volgen `MAJOR.MINOR.PATCH+BUILD` uit `pubspec.yaml`; de regels
 staan in `AGENTS.md`. De app toont de versie en
 commit onderaan Settings.
 
-## 0.6.0 (10)
+## 0.6.0 (11)
+
+Build 10 is dezelfde glass-versie zonder de nieuwe hoofdafbeelding en is
+alleen rechtstreeks vanaf de Mac geïnstalleerd.
 
 - **Echt Liquid Glass van Apple**: de knoppen bovenin, de actieknoppen
   onderin, de menu's, de bevestigingsvragen en de korte sheets zijn nu
@@ -22,6 +25,12 @@ commit onderaan Settings.
   huisje in een pijl die niets deed. Dat is opgelost.
 - **Statusbalk leesbaar**: de klok was wit op de lichte achtergrond.
 - **Winstscherm**: geen donkere band of titel meer bovenin.
+- **Nieuwe hoofdafbeelding op Home**: Kaato die de werpstok gooit, zonder
+  witte achtergrond, in plaats van Kaato aan de werkbank. Hij vult alle
+  ruimte boven de naam en de knoppen, met de gewone marge aan de zijkant;
+  op de iPad wordt hij breder dan de knoppen.
+- De werkbank-illustratie is uit de app gehaald (hij staat nog in de
+  geschiedenis van de repository).
 
 ## 0.5.1 (9)
 
