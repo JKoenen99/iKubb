@@ -2,13 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
+import '../theme/native_chrome.dart';
 
 /// The one confirmation dialog: platform-adaptive, cancel on the left,
 /// and a destructive confirm rendered in the error color (HIG).
 ///
-/// On iOS/macOS the actions are real [CupertinoDialogAction]s, so the
-/// system conveys the roles: Cancel is the bold default, a destructive
-/// confirm is red. Elsewhere Material [TextButton]s do the same job.
+/// On an iPhone or iPad this is the system's own `UIAlertController`. The
+/// drawn version gives the roles the same look: Cancel is the bold
+/// default, a destructive confirm is red.
 /// Returns true only on explicit confirmation.
 Future<bool> confirmAdaptive(
   BuildContext context, {
@@ -18,6 +19,16 @@ Future<bool> confirmAdaptive(
   bool isDestructive = false,
 }) async {
   final l10n = AppLocalizations.of(context)!;
+  if (NativeChrome.isAvailable) {
+    return NativeChrome.confirm(
+      dark: Theme.of(context).brightness == Brightness.dark,
+      title: title,
+      message: body,
+      cancel: l10n.cancel,
+      confirm: confirmLabel,
+      destructive: isDestructive,
+    );
+  }
   final confirmed = await showAdaptiveDialog<bool>(
     context: context,
     builder: (context) => AlertDialog.adaptive(

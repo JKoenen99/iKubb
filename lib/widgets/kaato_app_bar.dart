@@ -1,14 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/glass.dart';
+import '../theme/native_chrome.dart';
 import '../theme/tokens.dart';
+import 'chrome_action.dart';
 
-/// The one app bar. On iOS it follows the Liquid Glass navigation bar:
-/// the bar has no background, the leading button sits in a circular
-/// glass, the actions share one glass capsule (one group, icons only,
-/// monochrome), the title stays on a soft scroll-edge fade so content
-/// scrolling beneath never fights it. Elsewhere it is a plain Material
-/// [AppBar] with the same parts.
+/// The one app bar. On an iPhone or iPad its buttons are a real
+/// `UINavigationBar`, which draws and groups them in Liquid Glass; the
+/// title stays in Flutter for the brand font, on a soft scroll edge that
+/// keeps it legible over what scrolls beneath. Elsewhere it is a plain
+/// Material [AppBar] with the same parts.
 ///
 /// Pair it with `extendBodyBehindAppBar: LiquidGlass.isCupertino(context)`
 /// on the Scaffold so content really does flow under the bar.
@@ -18,67 +21,153 @@ class KaatoAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.leading,
     this.actions = const [],
-    this.glassVariant = GlassVariant.regular,
   });
 
   final Widget? title;
 
-  /// Null keeps the default back button (wrapped in glass on iOS).
-  final Widget? leading;
-  final List<Widget> actions;
-
-  /// [GlassVariant.clear] over rich backdrops (wood grain, scrims).
-  final GlassVariant glassVariant;
+  /// Null gives the back button when there is somewhere to go back to.
+  final ChromeAction? leading;
+  final List<ChromeAction> actions;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
+  /// Width the native bar uses per button, and around a group.
+  static const double _buttonWidth = 48;
+  static const double _groupMargin = KaatoSpacing.xl;
+
+  ChromeAction? _leading(BuildContext context) {
+    if (leading != null) return leading;
+    if (!Navigator.of(context).canPop()) return null;
+    return ChromeAction(
+      label: MaterialLocalizations.of(context).backButtonTooltip,
+      icon: Icons.arrow_back_ios_new,
+      symbol: 'chevron.backward',
+      onPressed: () => Navigator.of(context).maybePop(),
+      button: const BackButton(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final lead = _leading(context);
+    if (NativeChrome.isAvailable) return _native(context, lead);
+
+    final buttons = [for (final a in actions) a.toMaterial(context)];
     if (!LiquidGlass.isCupertino(context)) {
-      return AppBar(title: title, leading: leading, actions: actions);
+      return AppBar(
+        title: title,
+        leading: lead?.toMaterial(context),
+        actions: buttons,
+      );
     }
-    final scheme = Theme.of(context).colorScheme;
-    final canPop = Navigator.of(context).canPop();
-    final lead = leading ?? (canPop ? const BackButton() : null);
     return AppBar(
       title: title,
-      // Soft scroll edge: the scaffold color fades out under the bar so
-      // the title keeps contrast against whatever scrolls beneath.
-      flexibleSpace: IgnorePointer(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                scheme.surface.withValues(alpha: KaatoAlpha.scrim),
-                scheme.surface.withValues(alpha: 0),
-              ],
-            ),
-          ),
-          child: const SizedBox.expand(),
-        ),
-      ),
+      flexibleSpace: const ScrollEdge(),
       leadingWidth: lead == null ? null : kToolbarHeight + KaatoSpacing.sm,
       leading: lead == null
           ? null
           : Padding(
               padding: const EdgeInsets.only(left: KaatoSpacing.sm),
               child: Center(
-                child: GlassGroup(variant: glassVariant, children: [lead]),
+                child: GlassGroup(children: [lead.toMaterial(context)]),
               ),
             ),
-      actions: actions.isEmpty
+      actions: buttons.isEmpty
           ? const []
           : [
               Padding(
                 padding: const EdgeInsets.only(right: KaatoSpacing.sm),
-                child: Center(
-                  child: GlassGroup(variant: glassVariant, children: actions),
-                ),
+                child: Center(child: GlassGroup(children: buttons)),
               ),
             ],
+    );
+  }
+
+  Widget _native(BuildContext context, ChromeAction? lead) {
+    // Centered between equal margins, so it never runs under a button.
+    final widest = math.max(lead == null ? 0 : 1, actions.length);
+    return AppBar(
+      automaticallyImplyLeading: false,
+      flexibleSpace: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ScrollEdge(),
+          SafeArea(
+            bottom: false,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (title case final title?)
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: widest * _buttonWidth + _groupMargin,
+                    ),
+                    child: Center(
+                      child: Semantics(
+                        header: true,
+                        // The same ceiling AppBar puts on its title.
+                        child: MediaQuery.withClampedTextScaling(
+                          maxScaleFactor: 1.34,
+                          child: DefaultTextStyle(
+                            style: Theme.of(context)
+                                .appBarTheme
+                                .titleTextStyle!,
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            child: title,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                NativeChromeView(
+                  kind: 'bar',
+                  params: {
+                    'leading': [?lead?.toNative('leading')],
+                    'trailing': [
+                      for (final (i, a) in actions.indexed) a.toNative('$i'),
+                    ],
+                  },
+                  onAction: (id) => id == 'leading'
+                      ? lead?.handle(id)
+                      : actions[int.parse(id.split('/').first)].handle(id),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The scroll edge of iOS 26: the page color fades in towards the edge of
+/// the display, so chrome keeps its contrast over what scrolls beneath.
+class ScrollEdge extends StatelessWidget {
+  const ScrollEdge({super.key, this.bottom = false});
+
+  /// Under a bottom bar instead of a top one.
+  final bool bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    final surface = Theme.of(context).colorScheme.surface;
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: bottom ? Alignment.bottomCenter : Alignment.topCenter,
+            end: bottom ? Alignment.topCenter : Alignment.bottomCenter,
+            colors: [
+              surface.withValues(alpha: KaatoAlpha.scrim),
+              surface.withValues(alpha: 0),
+            ],
+          ),
+        ),
+        child: const SizedBox.expand(),
+      ),
     );
   }
 }

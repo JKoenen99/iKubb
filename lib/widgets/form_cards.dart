@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../theme/native_chrome.dart';
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -572,7 +573,7 @@ class SelectField<T> extends StatelessWidget {
       (o) => o.value == value,
       orElse: () => options.first,
     );
-    return Semantics(
+    final field = Semantics(
       button: true,
       label: semanticLabel,
       value: current.label,
@@ -593,6 +594,31 @@ class SelectField<T> extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (!NativeChrome.isAvailable) return field;
+    // The system's menu opens from an invisible button over the field.
+    return Stack(
+      children: [
+        ExcludeSemantics(child: field),
+        Positioned.fill(
+          child: NativeChromeView(
+            kind: 'menu',
+            scrollsThrough: true,
+            params: {
+              'label': semanticLabel,
+              'value': current.label,
+              'items': [
+                for (final (i, o) in options.indexed)
+                  {'id': '$i', 'label': o.label, 'selected': o.value == value},
+              ],
+            },
+            onAction: (id) {
+              final picked = options[int.parse(id)].value;
+              if (picked != value) onChanged(picked);
+            },
+          ),
+        ),
+      ],
     );
   }
 }

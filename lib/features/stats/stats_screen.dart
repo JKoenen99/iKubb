@@ -12,6 +12,7 @@ import 'game_records_repository.dart';
 import 'stats.dart';
 import '../../theme/glass.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
 import '../../theme/typography.dart';
 import '../../widgets/confirm_dialog.dart';
@@ -49,9 +50,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
         leading: homeLeading(context),
         actions: [
           if (history.value?.isNotEmpty ?? false)
-            IconButton(
-              tooltip: l10n.clearHistory,
-              icon: const Icon(Icons.delete_sweep_outlined),
+            ChromeAction(
+              label: l10n.clearHistory,
+              icon: Icons.delete_sweep_outlined,
+              symbol: 'trash',
               onPressed: () => _confirmClearHistory(context, ref, l10n),
             ),
         ],

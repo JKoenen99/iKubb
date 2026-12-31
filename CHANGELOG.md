@@ -4,6 +4,21 @@ Versies volgen `MAJOR.MINOR.PATCH+BUILD` uit `pubspec.yaml`; de regels
 staan in `AGENTS.md`. De app toont de versie en
 commit onderaan Settings.
 
+## 0.6.0 (10)
+
+- **Echt Liquid Glass van Apple**: de knoppen bovenin, de actieknoppen
+  onderin, de menu's, de bevestigingsvragen en de korte sheets zijn nu
+  systeemonderdelen van iOS in plaats van nagetekende. Ze breken het licht,
+  reageren op je vinger en volgen je instellingen voor transparantie,
+  contrast en beweging.
+- **Geen glas meer op glas**: Mis en Bevestig zweven los onderin, zonder
+  balk eromheen.
+- **Vlekken en doorschijnende menu's weg**: glas had een grijze waas, en
+  achter menu's liep de tekst van het scherm door.
+- **Nieuw spel**: de lijst scrolt onder de startknop door, en die staat nu
+  vrij van de thuisbalk.
+- **Spelregels tijdens het spel** openen als dekkend vel, beter leesbaar.
+
 ## 0.5.1 (9)
 
 - **Klaar voor TestFlight**: `tool/testflight.sh` bouwt en ondertekent

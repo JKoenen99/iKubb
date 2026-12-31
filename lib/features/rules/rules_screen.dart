@@ -6,6 +6,7 @@ import '../../widgets/home_leading.dart';
 import 'rules_view.dart';
 import '../../theme/glass.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
 
 /// Full-screen rules reference — the target of the onboarding
@@ -24,10 +25,11 @@ class RulesScreen extends StatelessWidget {
         leading: homeLeading(context),
         actions: [
           // Replay the "Teach me the game" tour any time (SPEC.md §3.1).
-          IconButton(
-            tooltip: l10n.teachMe,
+          ChromeAction(
+            label: l10n.teachMe,
+            icon: Icons.school_outlined,
+            symbol: 'graduationcap',
             onPressed: () => context.push('/tour'),
-            icon: const Icon(Icons.school_outlined),
           ),
         ],
       ),

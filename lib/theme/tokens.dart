@@ -97,10 +97,9 @@ abstract final class KaatoAlpha {
   static const double grain = 0.06;
 
   // Liquid Glass (iOS). Regular glass tints the blurred backdrop with the
-  // surface color strongly enough that onSurface text stays AA; clear
-  // glass dims rich media by the HIG's 35% before anything sits on it.
+  // surface color strongly enough that onSurface text stays AA. Only the
+  // glass Flutter draws itself uses these; UIKit has its own.
   static const double glassTint = 0.72;
-  static const double glassDim = 0.35;
 
   /// Specular rim and top sheen: the optical cue that reads as glass.
   static const double glassRim = 0.18;
@@ -108,7 +107,7 @@ abstract final class KaatoAlpha {
   static const double glassSheen = 0.16;
   static const double glassShadow = 0.16;
 
-  /// Monochrome secondary buttons inside a glass toolbar.
+  /// Quiet round buttons inside a card (the stepper).
   static const double glassControl = 0.1;
 
   /// Accent wash behind a selected choice card.

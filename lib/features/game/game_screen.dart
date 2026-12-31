@@ -24,6 +24,8 @@ import 'pin_diagram.dart';
 import 'win_overlay.dart';
 import '../../theme/glass.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/bottom_action_bar.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../settings/haptics.dart';
@@ -182,52 +184,46 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           title: Text(l10n.modeNumber),
           leading: homeLeading(context),
           actions: [
-            IconButton(
-              tooltip: l10n.rules,
+            ChromeAction(
+              label: l10n.rules,
+              icon: Icons.help_outline,
+              symbol: 'questionmark',
               onPressed: () => showRulesPanel(context),
-              icon: const Icon(Icons.help_outline),
             ),
-            IconButton(
-              tooltip: l10n.undo,
+            ChromeAction(
+              label: l10n.undo,
+              icon: Icons.undo,
+              symbol: 'arrow.uturn.backward',
               onPressed: game.throws.isEmpty
                   ? null
                   : () {
                       Haptics.light(ref);
                       ref.read(gameControllerProvider.notifier).undo();
                     },
-              icon: const Icon(Icons.undo),
             ),
-            PopupMenuButton<String>(
-              icon: Icon(Icons.adaptive.more),
-              onSelected: (value) => switch (value) {
-                'scoreboard' => context.push('/scoreboard'),
-                'stats' => context.push('/stats'),
-                _ => _confirmNewGame(),
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: 'scoreboard',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.scoreboard_outlined),
-                    title: Text(l10n.scoreboardMode),
-                  ),
+            ChromeAction(
+              label: MaterialLocalizations.of(context).showMenuTooltip,
+              icon: Icons.adaptive.more,
+              symbol: 'ellipsis',
+              onPressed: null,
+              menu: [
+                ChromeMenuItem(
+                  label: l10n.scoreboardMode,
+                  icon: Icons.scoreboard_outlined,
+                  symbol: 'rectangle.split.2x1',
+                  onSelected: () => context.push('/scoreboard'),
                 ),
-                PopupMenuItem(
-                  value: 'stats',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.bar_chart),
-                    title: Text(l10n.stats),
-                  ),
+                ChromeMenuItem(
+                  label: l10n.stats,
+                  icon: Icons.bar_chart,
+                  symbol: 'chart.bar',
+                  onSelected: () => context.push('/stats'),
                 ),
-                PopupMenuItem(
-                  value: 'newGame',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.restart_alt),
-                    title: Text(l10n.newGame),
-                  ),
+                ChromeMenuItem(
+                  label: l10n.newGame,
+                  icon: Icons.restart_alt,
+                  symbol: 'arrow.counterclockwise',
+                  onSelected: _confirmNewGame,
                 ),
               ],
             ),
@@ -368,38 +364,26 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ),
         ),
         BottomActionBar(
-          child: Row(
-            children: [
-              Expanded(
-                child: FilledButton.tonal(
-                  onPressed: game.winner != null || _selected.isNotEmpty
-                      ? null
-                      : _confirm,
-                  child: Text(l10n.miss),
-                ),
-              ),
-              const SizedBox(width: KaatoSpacing.md),
-              Expanded(
-                flex: 2,
-                child: FilledButton(
-                  onPressed: game.winner != null || _selected.isEmpty
-                      ? null
-                      : _confirm,
-                  style: wouldBust
-                      ? FilledButton.styleFrom(
-                          backgroundColor: KaatoPalette.amber,
-                          foregroundColor: KaatoPalette.ink,
-                        )
-                      : null,
-                  child: Text(
-                    wouldBust
-                        ? l10n.overshootWarning(game.rules.overshootResult()!)
-                        : l10n.confirmThrowCount(throwScore),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          actions: [
+            BottomAction(
+              label: l10n.miss,
+              primary: false,
+              onPressed: game.winner != null || _selected.isNotEmpty
+                  ? null
+                  : _confirm,
+            ),
+            BottomAction(
+              label: wouldBust
+                  ? l10n.overshootWarning(game.rules.overshootResult()!)
+                  : l10n.confirmThrowCount(throwScore),
+              flex: 2,
+              color: wouldBust ? KaatoPalette.amber : null,
+              onColor: wouldBust ? KaatoPalette.ink : null,
+              onPressed: game.winner != null || _selected.isEmpty
+                  ? null
+                  : _confirm,
+            ),
+          ],
         ),
       ],
     );

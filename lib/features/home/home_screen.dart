@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/palette.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/wood_grain.dart';
 import '../../widgets/workbench_kaato.dart';
 import '../game/game_controller.dart';
-import '../../theme/glass.dart';
 import '../../theme/tokens.dart';
 
 /// Landing screen after onboarding: quick start front and center.
@@ -42,15 +42,12 @@ class HomeScreen extends ConsumerWidget {
           SafeArea(
             child: Align(
               alignment: Alignment.topRight,
-              child: Padding(
-                padding: const EdgeInsets.all(KaatoSpacing.sm),
-                child: glassIconButton(
-                  context,
-                  IconButton(
-                    tooltip: l10n.settings,
-                    onPressed: () => context.push('/settings'),
-                    icon: const Icon(Icons.settings_outlined),
-                  ),
+              child: FloatingChromeButton(
+                ChromeAction(
+                  label: l10n.settings,
+                  icon: Icons.settings_outlined,
+                  symbol: 'gearshape',
+                  onPressed: () => context.push('/settings'),
                 ),
               ),
             ),

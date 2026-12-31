@@ -32,6 +32,7 @@ Future<void> showRulesPanel(BuildContext context, {String? categoryId}) {
           initialCategoryId: categoryId,
         ),
       ),
+      tall: true,
     ),
   );
 }

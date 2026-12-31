@@ -11,6 +11,8 @@ import '../../theme/typography.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/form_cards.dart';
 import '../../widgets/home_leading.dart';
+import '../../widgets/bottom_action_bar.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
 import '../../widgets/section_header.dart';
 import '../game/game_controller.dart';
@@ -79,52 +81,46 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final wide = MediaQuery.sizeOf(context).width >= twoColumnWidth;
     return Scaffold(
       extendBodyBehindAppBar: LiquidGlass.isCupertino(context),
       appBar: KaatoAppBar(
         title: Text(l10n.newGame),
         leading: homeLeading(context),
         actions: [
-          IconButton(
-            tooltip: l10n.rules,
+          ChromeAction(
+            label: l10n.rules,
+            icon: Icons.help_outline,
+            symbol: 'questionmark',
             onPressed: () => showRulesPanel(context),
-            icon: const Icon(Icons.help_outline),
           ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final wide = constraints.maxWidth >= twoColumnWidth;
-          return Column(
+      // Content scrolls beneath the summary bar too; the Scaffold adds the
+      // bar's height to the body's bottom inset.
+      extendBody: LiquidGlass.isCupertino(context),
+      bottomNavigationBar: _SummaryBar(wide: wide, onStart: _start),
+      body: Builder(
+        builder: (context) {
+          final insets = MediaQuery.paddingOf(context);
+          return ListView(
+            padding: EdgeInsets.fromLTRB(
+              KaatoSpacing.lg,
+              insets.top + KaatoSpacing.sm,
+              KaatoSpacing.lg,
+              insets.bottom + KaatoSpacing.xl,
+            ),
+            // Dragging the list puts the keyboard away (HIG).
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             children: [
-              Expanded(
-                child: Builder(
-                  builder: (context) => ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      KaatoSpacing.lg,
-                      MediaQuery.paddingOf(context).top + KaatoSpacing.sm,
-                      KaatoSpacing.lg,
-                      KaatoSpacing.xl,
-                    ),
-                    // Dragging the list puts the keyboard away (HIG).
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    children: [
-                      Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxWidth: KaatoLayout.maxWide,
-                          ),
-                          child: wide
-                              ? const _WideLayout()
-                              : const _PhoneLayout(),
-                        ),
-                      ),
-                    ],
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: KaatoLayout.maxWide,
                   ),
+                  child: wide ? const _WideLayout() : const _PhoneLayout(),
                 ),
               ),
-              _SummaryBar(wide: wide, onStart: _start),
             ],
           );
         },
@@ -531,11 +527,12 @@ class _TeamsSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (compact)
-          SettingCard(
+          // One semantics node, so the switch is announced with its name.
+          SwitchCard(
             title: l10n.teams,
             subtitle: desc,
-            trailing: toggle,
-            onTap: () => controller.setTeamMode(!setup.teamMode),
+            value: setup.teamMode,
+            onChanged: controller.setTeamMode,
           )
         else
           MergeSemantics(
@@ -744,34 +741,49 @@ class _SummaryBar extends ConsumerWidget {
     };
     final faded = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: scheme.onSurface.withValues(alpha: KaatoAlpha.faded));
-    final start = FilledButton.icon(
-      onPressed: problem == null ? onStart : null,
-      iconAlignment: IconAlignment.end,
-      icon: const Icon(Icons.arrow_forward, size: KaatoIconSize.md),
-      label: Text(l10n.startGame),
+    final start = BottomActionBar(
+      expand: !wide,
+      actions: [
+        BottomAction(
+          label: l10n.startGame,
+          icon: Icons.arrow_forward,
+          symbol: 'arrow.forward',
+          onPressed: problem == null ? onStart : null,
+        ),
+      ],
     );
-    return BottomActionBar(
+    final bar = SafeArea(
+      top: false,
       child: wide
-          ? Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(count, style: KaatoType.emphasis),
-                      Text(problemText ?? line, style: faded),
-                    ],
+          ? Padding(
+              padding: const EdgeInsets.only(left: KaatoSpacing.lg),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(count, style: KaatoType.emphasis),
+                        Text(problemText ?? line, style: faded),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: KaatoSpacing.lg),
-                start,
-              ],
+                  start,
+                ],
+              ),
             )
           : Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(bottom: KaatoSpacing.sm),
+                  padding: const EdgeInsets.fromLTRB(
+                    KaatoSpacing.lg,
+                    KaatoSpacing.sm,
+                    KaatoSpacing.lg,
+                    KaatoSpacing.sm,
+                  ),
                   child: Text(
                     problemText ?? '$count, $line',
                     textAlign: TextAlign.center,
@@ -781,6 +793,13 @@ class _SummaryBar extends ConsumerWidget {
                 start,
               ],
             ),
+    );
+    if (!LiquidGlass.isCupertino(context)) return bar;
+    return Stack(
+      children: [
+        const Positioned.fill(child: ScrollEdge(bottom: true)),
+        bar,
+      ],
     );
   }
 }

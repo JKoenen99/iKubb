@@ -34,8 +34,9 @@ radius, randen, icoonmaten, alpha's, layoutbreedtes, tikminimum, motion.
 
 Componenten, per sectie:
 
-- **Chrome & glass**: KaatoAppBar; KaatoGlass, GlassGroup, GlassToolbar,
-  BottomActionBar, glassIconButton, glassSheet; SectionHeader.
+- **Chrome & glass**: KaatoAppBar; BottomActionBar, FloatingChromeButton,
+  glassSheet (op iOS echte UIKit-onderdelen, hier nagetekend);
+  SectionHeader.
 - **Buttons**: de Material-knoppen in de thema-hiërarchie (capsules op
   iOS); Overlay-knoppen; DashedAddButton.
 - **Inputs**: TextField (alle staten); SelectField; SegmentedControl met

@@ -6,6 +6,8 @@ import '../../theme/glass.dart';
 import '../../theme/palette.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
+import '../../widgets/bottom_action_bar.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/adaptive_choice.dart';
 import '../../widgets/celebration.dart';
 import '../../widgets/confetti.dart';
@@ -101,8 +103,8 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    // The glass widgets key off Theme.platform, so one override previews
-    // the iOS chrome on any host. Control shapes come from the build
+    // The chrome widgets key off Theme.platform, so one override previews
+    // the drawn iOS chrome on any host. Control shapes come from the build
     // target and are not affected.
     final chromeTheme = _iosChrome
         ? theme.copyWith(platform: TargetPlatform.iOS)
@@ -110,7 +112,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.designSystemLabel),
-        leading: homeLeading(context),
+        leading: homeLeading(context)?.toMaterial(context),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -168,8 +170,8 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
         SwitchCard(
           title: 'Preview iOS chrome',
           subtitle:
-              'Renders the Liquid Glass bars, groups and sheets in '
-              'the Chrome section as iOS draws them.',
+              'Renders the Chrome section in the iOS idiom, drawn by '
+              'Flutter. The real glass only exists on an iPhone or iPad.',
           value: _iosChrome,
           onChanged: (v) => setState(() => _iosChrome = v),
         ),
@@ -530,21 +532,20 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                 name: 'KaatoAppBar',
                 source: 'widgets/kaato_app_bar.dart',
                 summary:
-                    'The app bar of every screen. On iOS it is transparent: '
-                    'the leading button and the actions float in glass and '
-                    'a scroll-edge fade keeps the title legible. Elsewhere '
-                    'it is a plain Material bar.',
+                    'The app bar of every screen. On an iPhone or iPad its '
+                    'buttons are a real UINavigationBar in Liquid Glass, '
+                    'over a scroll-edge fade that keeps the title legible. '
+                    'The preview here is drawn by Flutter. Elsewhere it is '
+                    'a plain Material bar.',
                 usedIn: 'every screen; screens set extendBodyBehindAppBar',
                 props: const [
                   Prop('title', 'Widget?', 'centered on iOS'),
-                  Prop('leading', 'Widget?', 'usually homeLeading(context)'),
-                  Prop('actions', 'List<Widget>', 'grouped in one GlassGroup'),
                   Prop(
-                    'glassVariant',
-                    'GlassVariant',
-                    'clear over rich '
-                        'media (Home), regular elsewhere',
+                    'leading',
+                    'ChromeAction?',
+                    'usually homeLeading(context); null gives Back',
                   ),
+                  Prop('actions', 'List<ChromeAction>', 'one glass group'),
                 ],
                 variants: [
                   Variant(
@@ -553,12 +554,18 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                       height: kToolbarHeight,
                       child: KaatoAppBar(
                         title: const Text('New game'),
-                        leading: BackButton(onPressed: () {}),
+                        leading: ChromeAction(
+                          label: 'Home',
+                          icon: Icons.home_outlined,
+                          symbol: 'house',
+                          onPressed: () {},
+                        ),
                         actions: [
-                          IconButton(
-                            tooltip: 'Help',
+                          ChromeAction(
+                            label: 'Help',
+                            icon: Icons.help_outline,
+                            symbol: 'questionmark',
                             onPressed: () {},
-                            icon: const Icon(Icons.help_outline),
                           ),
                         ],
                       ),
@@ -570,86 +577,59 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                     'is the screen heading for screen readers.',
               ),
               Story(
-                name:
-                    'KaatoGlass · GlassGroup · GlassToolbar · BottomActionBar',
-                source: 'theme/glass.dart',
+                name: 'BottomActionBar · FloatingChromeButton · glassSheet',
+                source: 'widgets/bottom_action_bar.dart',
                 summary:
                     'The Liquid Glass layer for navigation and controls, '
-                    'never for content: a blurred, tinted surface with a '
-                    'specular rim. GlassGroup gathers icon buttons in one '
-                    'capsule, GlassToolbar floats a row of actions, '
-                    'BottomActionBar is the toolbar on iOS and plain '
-                    'padding elsewhere.',
+                    'never for content. On an iPhone or iPad these are '
+                    'UIKit glass buttons and the system material '
+                    '(theme/native_chrome.dart); KaatoGlass is the drawn '
+                    'stand-in for this preview. Elsewhere they are plain '
+                    'Material.',
                 usedIn:
-                    'app bars, the game action bar, the setup summary '
-                    'bar, sheets',
+                    'game, tour and setup actions, Home settings, '
+                    'scoreboard close, sheets',
                 props: const [
+                  Prop('actions', 'List<BottomAction>', 'one primary, last'),
+                  Prop('expand', 'bool', 'fill the row, or fit the label'),
                   Prop(
-                    'variant',
-                    'GlassVariant',
-                    'regular (surface tint '
-                        '72%) or clear (dims rich media 35%)',
+                    'tall',
+                    'bool',
+                    'glassSheet: opaque and edge-attached, for reading',
                   ),
-                  Prop('radius', 'double', 'KaatoGlass only; 26 by default'),
-                  Prop('padding', 'EdgeInsets', 'inside the glass'),
-                  Prop('shadow', 'bool', 'soft drop shadow (KaatoGlass)'),
                 ],
                 variants: [
                   Variant(
-                    'GlassGroup · regular',
+                    'BottomActionBar',
                     wood(
-                      GlassGroup(
-                        children: [
-                          IconButton(
-                            tooltip: 'Undo',
+                      BottomActionBar(
+                        actions: [
+                          BottomAction(
+                            label: 'Miss',
+                            primary: false,
                             onPressed: () {},
-                            icon: const Icon(Icons.undo),
                           ),
-                          IconButton(
-                            tooltip: 'Share',
+                          BottomAction(
+                            label: 'Score 7',
+                            flex: 2,
                             onPressed: () {},
-                            icon: const Icon(Icons.ios_share),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                  Variant(
-                    'GlassToolbar · clear, over rich media',
-                    wood(
-                      dark: true,
-                      GlassToolbar(
-                        variant: GlassVariant.clear,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            FilledButton.tonal(
-                              onPressed: () {},
-                              child: const Text('Miss'),
-                            ),
-                            const SizedBox(width: KaatoSpacing.sm),
-                            FilledButton(
-                              onPressed: () {},
-                              child: const Text('Score'),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                     note:
-                        'Tonal buttons turn monochrome glass; only the '
-                        'primary action keeps its tint, trailing.',
+                        'Separate glass buttons, no bar behind them; only '
+                        'the primary action is tinted, trailing.',
                   ),
                   Variant(
-                    'glassIconButton · clear',
+                    'FloatingChromeButton',
                     wood(
-                      dark: true,
-                      glassIconButton(
-                        context,
-                        IconButton(
-                          tooltip: 'Settings',
+                      FloatingChromeButton(
+                        ChromeAction(
+                          label: 'Settings',
+                          icon: Icons.settings_outlined,
+                          symbol: 'gearshape',
                           onPressed: () {},
-                          icon: const Icon(Icons.settings_outlined),
                         ),
                       ),
                     ),
@@ -676,9 +656,9 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                   ),
                 ],
                 a11y:
-                    'Under Increase Contrast the blur is replaced by an '
-                    'opaque surface with a visible rim; text on glass stays '
-                    'onSurface at AA.',
+                    'UIKit follows Reduce Transparency, Increase Contrast '
+                    'and Reduce Motion itself. The drawn version turns '
+                    'opaque with a visible rim under Increase Contrast.',
               ),
             ],
           ),

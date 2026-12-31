@@ -2,63 +2,49 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
+import 'native_chrome.dart';
 import 'palette.dart';
 import 'tokens.dart';
 
-/// Liquid Glass (Apple HIG, iOS 26) rebuilt in Flutter for the iOS build.
+/// Liquid Glass (Apple HIG) for the *navigation and controls layer* only:
+/// bars, floating buttons and half sheets, never content, never glass on
+/// glass.
 ///
-/// Flutter draws its own UI, so the system material is not available;
-/// this reproduces its rules rather than its shader: glass lives on the
-/// *navigation and controls layer* only (bars, floating button groups,
-/// sheets), never on content; it blurs and tints what scrolls beneath,
-/// carries a thin specular rim, and keeps text at AA contrast through a
-/// tint strong enough to steady the backdrop. Two variants as in the HIG:
-/// [GlassVariant.regular] adapts to light/dark and suits most chrome;
-/// [GlassVariant.clear] is darker and reserved for rich media backdrops
-/// (wood grain, the celebration scrim) where it always dims first.
-///
-/// Everywhere else (Android, web) the same widgets render their plain
-/// Material counterparts, so one widget tree serves both platforms.
+/// On an iPhone or iPad the material is Apple's own, drawn by UIKit (see
+/// `native_chrome.dart`). [KaatoGlass] and what is built on it are the
+/// approximation Flutter draws where UIKit is not there but the iOS idiom
+/// is: the design-system preview, widget tests, macOS. Android and web get
+/// plain Material from the same widgets.
 abstract final class LiquidGlass {
-  /// Glass is an iOS/macOS idiom. It is also switched off under Increase
-  /// Contrast, the closest signal Flutter exposes to Reduce Transparency:
-  /// the chrome then falls back to opaque surfaces with a visible border.
-  static bool isEnabled(BuildContext context) {
-    final platform = Theme.of(context).platform;
-    final native =
-        platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
-    return native && !MediaQuery.highContrastOf(context);
-  }
+  /// Whether the drawn glass blurs. Off under Increase Contrast, where the
+  /// chrome falls back to opaque surfaces with a visible border; the native
+  /// chrome follows the system's settings by itself.
+  static bool isEnabled(BuildContext context) =>
+      isCupertino(context) && !MediaQuery.highContrastOf(context);
 
-  /// Whether the app runs in the Cupertino idiom at all (glass or its
-  /// opaque high-contrast fallback): capsule buttons, floating bars.
+  /// Whether the app runs in the Cupertino idiom at all: floating chrome,
+  /// capsule buttons, content that scrolls beneath the bars.
   static bool isCupertino(BuildContext context) {
     final platform = Theme.of(context).platform;
     return platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
   }
 }
 
-enum GlassVariant { regular, clear }
-
-/// One glass surface: blur, tint, specular rim, soft shadow, superellipse
-/// corners. Wrap a group of controls, a bar, or a sheet body in it.
+/// One drawn glass surface: blur, tint, specular rim, soft shadow,
+/// superellipse corners.
 class KaatoGlass extends StatelessWidget {
   const KaatoGlass({
     super.key,
     required this.child,
-    this.variant = GlassVariant.regular,
-    this.radius = KaatoRadius.glass,
+    this.radius = KaatoRadius.capsule,
     this.padding = EdgeInsets.zero,
-    this.shadow = true,
   });
 
   final Widget child;
-  final GlassVariant variant;
 
   /// Corner radius; [KaatoRadius.capsule] for pills.
   final double radius;
   final EdgeInsetsGeometry padding;
-  final bool shadow;
 
   @override
   Widget build(BuildContext context) {
@@ -66,25 +52,13 @@ class KaatoGlass extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final enabled = LiquidGlass.isEnabled(context);
 
-    // Tint: strong enough that onSurface text stays AA over any backdrop
-    // (regular), or a dimming layer for media (clear, HIG: "always dim").
-    final Color tint;
-    final Color rim;
-    switch (variant) {
-      case GlassVariant.regular:
-        tint = scheme.surface.withValues(
-          alpha: enabled ? KaatoAlpha.glassTint : 1,
-        );
-        rim = (dark ? KaatoPalette.birchLight : KaatoPalette.ink).withValues(
-          alpha: enabled ? KaatoAlpha.glassRim : KaatoAlpha.glassRimOpaque,
-        );
-      case GlassVariant.clear:
-        tint = KaatoPalette.forestDeep.withValues(
-          alpha: enabled ? KaatoAlpha.glassDim : 1,
-        );
-        rim = KaatoPalette.birchLight.withValues(alpha: KaatoAlpha.glassRim);
-    }
-
+    // Strong enough that onSurface text stays AA over any backdrop.
+    final tint = scheme.surface.withValues(
+      alpha: enabled ? KaatoAlpha.glassTint : 1,
+    );
+    final rim = (dark ? KaatoPalette.birchLight : KaatoPalette.ink).withValues(
+      alpha: enabled ? KaatoAlpha.glassRim : KaatoAlpha.glassRimOpaque,
+    );
     final shape = RoundedSuperellipseBorder(
       borderRadius: BorderRadius.circular(radius),
       side: BorderSide(color: rim, width: KaatoBorder.hairline),
@@ -96,8 +70,6 @@ class KaatoGlass extends StatelessWidget {
         // sheen gradient already starts from the tint.
         color: enabled ? null : tint,
         shape: shape,
-        // Specular highlight along the top edge: the "lensing" cue, kept
-        // subtle so it reads as glass, not as a gradient fill.
         gradient: enabled
             ? LinearGradient(
                 begin: Alignment.topCenter,
@@ -114,160 +86,124 @@ class KaatoGlass extends StatelessWidget {
                 stops: const [0, 0.35],
               )
             : null,
-        shadows: shadow
-            ? [
-                BoxShadow(
-                  color: KaatoPalette.ink.withValues(
-                    alpha: enabled
-                        ? KaatoAlpha.glassShadow
-                        : KaatoAlpha.glassShadow / 2,
-                  ),
-                  blurRadius: KaatoSpacing.xl,
-                  offset: const Offset(0, KaatoSpacing.sm),
-                ),
-              ]
-            : null,
       ),
       child: Padding(padding: padding, child: child),
     );
-
-    if (!enabled) return surface;
-    return ClipRSuperellipse(
-      borderRadius: BorderRadius.circular(radius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: KaatoMotion.glassBlur,
-          sigmaY: KaatoMotion.glassBlur,
-        ),
-        child: surface,
-      ),
-    );
-  }
-}
-
-/// A floating group of controls in one glass capsule (HIG: related
-/// controls share a container; few per group). Lays its children out in
-/// a row with hairline gaps.
-class GlassGroup extends StatelessWidget {
-  const GlassGroup({
-    super.key,
-    required this.children,
-    this.variant = GlassVariant.regular,
-  });
-
-  final List<Widget> children;
-  final GlassVariant variant;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget row = Row(mainAxisSize: MainAxisSize.min, children: children);
-    // Clear glass is always dark, so its glyphs stay light in both
-    // themes; the theme's onSurface would turn them ink in light mode.
-    if (variant == GlassVariant.clear) {
-      row = IconTheme.merge(
-        data: const IconThemeData(color: KaatoPalette.birchLight),
-        child: IconButtonTheme(
-          data: IconButtonThemeData(
-            style: IconButton.styleFrom(
-              foregroundColor: KaatoPalette.birchLight,
-            ),
+    if (enabled) {
+      surface = ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: KaatoMotion.glassBlur,
+            sigmaY: KaatoMotion.glassBlur,
           ),
-          child: row,
+          child: surface,
         ),
       );
     }
-    return KaatoGlass(
-      variant: variant,
-      radius: KaatoRadius.capsule,
-      padding: const EdgeInsets.symmetric(horizontal: KaatoSpacing.xxs),
-      child: row,
-    );
-  }
-}
-
-/// A floating glass toolbar for a screen's primary actions, inset from
-/// the edges and above the home indicator. Inside it, tonal buttons turn
-/// into monochrome glass buttons so only the primary action is tinted
-/// (HIG: tint sparingly).
-class GlassToolbar extends StatelessWidget {
-  const GlassToolbar({
-    super.key,
-    required this.child,
-    this.variant = GlassVariant.regular,
-  });
-
-  final Widget child;
-  final GlassVariant variant;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final onGlass = variant == GlassVariant.clear
-        ? KaatoPalette.birchLight
-        : scheme.onSurface;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        KaatoSpacing.lg,
-        KaatoSpacing.sm,
-        KaatoSpacing.lg,
-        KaatoSpacing.lg,
-      ),
-      child: KaatoGlass(
-        variant: variant,
-        padding: const EdgeInsets.all(KaatoSpacing.sm),
-        child: Theme(
-          data: theme.copyWith(
-            colorScheme: scheme.copyWith(
-              secondaryContainer: onGlass.withValues(
-                alpha: KaatoAlpha.glassControl,
-              ),
-              onSecondaryContainer: onGlass,
-            ),
-          ),
-          child: child,
+    // Outside the clip, and only around the shape: a shadow painted under
+    // translucent glass would show through it as a gray smudge.
+    return CustomPaint(
+      painter: _GlassShadowPainter(
+        shape: shape,
+        color: KaatoPalette.ink.withValues(
+          alpha: enabled ? KaatoAlpha.glassShadow : KaatoAlpha.glassShadow / 2,
         ),
       ),
+      child: surface,
     );
   }
 }
 
-/// A screen's bottom action row: a floating glass toolbar on iOS, a
-/// plain padded row elsewhere. Same child, same layout.
-class BottomActionBar extends StatelessWidget {
-  const BottomActionBar({
-    super.key,
-    required this.child,
-    this.variant = GlassVariant.regular,
-  });
+class _GlassShadowPainter extends CustomPainter {
+  const _GlassShadowPainter({required this.shape, required this.color});
 
-  final Widget child;
-  final GlassVariant variant;
+  final ShapeBorder shape;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) {
-    if (LiquidGlass.isCupertino(context)) {
-      return GlassToolbar(variant: variant, child: child);
-    }
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        KaatoSpacing.lg,
-        0,
-        KaatoSpacing.lg,
-        KaatoSpacing.lg,
-      ),
-      child: child,
-    );
+  void paint(Canvas canvas, Size size) {
+    final path = shape.getOuterPath(Offset.zero & size);
+    const blur = KaatoSpacing.xl;
+    canvas
+      ..save()
+      ..clipPath(
+        Path.combine(
+          PathOperation.difference,
+          Path()..addRect((Offset.zero & size).inflate(blur * 2)),
+          path,
+        ),
+      )
+      ..drawPath(
+        path.shift(const Offset(0, KaatoSpacing.sm)),
+        Paint()
+          ..color = color
+          ..maskFilter = MaskFilter.blur(
+            BlurStyle.normal,
+            Shadow.convertRadiusToSigma(blur),
+          ),
+      )
+      ..restore();
   }
+
+  @override
+  bool shouldRepaint(_GlassShadowPainter old) =>
+      old.shape != shape || old.color != color;
 }
 
-/// Body of a modal bottom sheet. On iOS it is the inset half sheet of
-/// iOS 26: floating off the display edges, large concentric corners, a
-/// glass surface with its own grabber, content peeking through around
-/// it. Elsewhere the child is returned as-is for the Material sheet.
-Widget glassSheet(BuildContext context, Widget child) {
+/// Drawn bar buttons sharing one glass capsule (HIG: related controls
+/// share a container).
+class GlassGroup extends StatelessWidget {
+  const GlassGroup({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => KaatoGlass(
+    padding: const EdgeInsets.symmetric(horizontal: KaatoSpacing.xxs),
+    child: Row(mainAxisSize: MainAxisSize.min, children: children),
+  );
+}
+
+/// Body of a modal bottom sheet. On iOS a short sheet is the inset half
+/// sheet of iOS 26: glass, off the display edges, with content peeking
+/// through around it. A [tall] sheet for reading is attached to the edges
+/// and opaque, as the system makes a sheet near full height. Elsewhere the
+/// child is returned as-is for the Material sheet.
+Widget glassSheet(BuildContext context, Widget child, {bool tall = false}) {
   if (!LiquidGlass.isCupertino(context)) return child;
   final scheme = Theme.of(context).colorScheme;
+  final body = Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      // Grabber (HIG: resizable sheets show one; it also works with
+      // VoiceOver through the sheet's own drag semantics).
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: KaatoSpacing.sm),
+        child: Container(
+          width: 36,
+          height: 5,
+          decoration: BoxDecoration(
+            color: scheme.onSurface.withValues(alpha: KaatoAlpha.dotIdle),
+            borderRadius: BorderRadius.circular(KaatoRadius.capsule),
+          ),
+        ),
+      ),
+      Flexible(child: child),
+    ],
+  );
+  if (tall) {
+    return Material(
+      color: scheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: const RoundedSuperellipseBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(KaatoRadius.sheet),
+        ),
+      ),
+      child: body,
+    );
+  }
   return Padding(
     padding: const EdgeInsets.fromLTRB(
       KaatoSpacing.sm,
@@ -275,37 +211,21 @@ Widget glassSheet(BuildContext context, Widget child) {
       KaatoSpacing.sm,
       KaatoSpacing.sm,
     ),
-    child: KaatoGlass(
-      radius: KaatoRadius.sheet,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Grabber (HIG: resizable sheets show one; it also works with
-          // VoiceOver through the sheet's own drag semantics).
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: KaatoSpacing.sm),
-            child: Container(
-              width: 36,
-              height: 5,
-              decoration: BoxDecoration(
-                color: scheme.onSurface.withValues(alpha: KaatoAlpha.dotIdle),
-                borderRadius: BorderRadius.circular(KaatoRadius.capsule),
+    child: NativeChrome.isAvailable
+        ? Stack(
+            children: [
+              const Positioned.fill(
+                child: NativeChromeView(
+                  kind: 'surface',
+                  params: {'radius': KaatoRadius.sheet},
+                ),
               ),
-            ),
-          ),
-          Flexible(child: child),
-        ],
-      ),
-    ),
+              ClipRSuperellipse(
+                borderRadius: BorderRadius.circular(KaatoRadius.sheet),
+                child: body,
+              ),
+            ],
+          )
+        : KaatoGlass(radius: KaatoRadius.sheet, child: body),
   );
 }
-
-/// An icon button floating on its own glass disc (Home settings,
-/// scoreboard close): [GlassVariant.clear] over media backdrops.
-Widget glassIconButton(
-  BuildContext context,
-  Widget button, {
-  GlassVariant variant = GlassVariant.clear,
-}) => LiquidGlass.isCupertino(context)
-    ? GlassGroup(variant: variant, children: [button])
-    : button;

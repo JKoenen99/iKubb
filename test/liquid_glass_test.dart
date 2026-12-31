@@ -55,15 +55,22 @@ void main() {
 
   testWidgets(
     'iOS: the game bar floats its buttons in glass over a '
-    'transparent bar and the actions sit on a glass toolbar',
+    'transparent bar and the bottom actions float without a bar',
     (tester) => onPlatform(TargetPlatform.iOS, () async {
       await pumpHome(tester);
       await tester.tap(find.text('Quick start'));
       await tester.pumpAndSettle();
 
-      // Glass = backdrop blur: leading disc, actions capsule, bottom bar.
+      // Glass = backdrop blur: leading disc, actions capsule, Miss. The
+      // primary action is tinted instead, and no glass holds other glass.
       expect(find.byType(BackdropFilter), findsAtLeastNWidgets(3));
-      expect(find.byType(GlassToolbar), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(KaatoGlass),
+          matching: find.byType(KaatoGlass),
+        ),
+        findsNothing,
+      );
       final bar = tester.widget<AppBar>(
         find.descendant(
           of: find.byType(KaatoAppBar),
@@ -85,8 +92,8 @@ void main() {
   );
 
   testWidgets(
-    'iOS: controls are capsules and the rules sheet is an inset '
-    'glass sheet with its own grabber',
+    'iOS: controls are capsules and the tall rules sheet is opaque '
+    'with its own grabber',
     (tester) => onPlatform(TargetPlatform.iOS, () async {
       await pumpHome(tester);
       await tester.tap(find.text('Quick start'));
@@ -111,20 +118,20 @@ void main() {
       await tester.tap(find.byIcon(Icons.help_outline));
       await tester.pumpAndSettle();
       expect(find.text('Scoring'), findsOneWidget);
-      // The sheet body is glass; the Material drag handle is replaced.
+      // Near full height a sheet is opaque, as the system draws it.
       expect(
         find.descendant(
           of: find.byType(BottomSheet),
           matching: find.byType(KaatoGlass),
         ),
-        findsOneWidget,
+        findsNothing,
       );
       await checkGuidelines(tester);
     }),
   );
 
   testWidgets(
-    'iOS light theme: the Home settings glyph stays light on clear glass',
+    'iOS light theme: the Home settings glyph is dark on regular glass',
     (tester) => onPlatform(TargetPlatform.iOS, () async {
       await pumpHome(tester);
       final glyph = tester.renderObject<RenderParagraph>(
@@ -135,7 +142,7 @@ void main() {
             )
             .first,
       );
-      expect(glyph.text.style!.color, KaatoPalette.birchLight);
+      expect(glyph.text.style!.color, KaatoPalette.ink);
     }),
   );
 
@@ -161,8 +168,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(BackdropFilter), findsNothing);
       // The chrome is still there, just solid.
-      expect(find.byType(GlassToolbar), findsOneWidget);
-      expect(find.byType(KaatoGlass), findsAtLeastNWidgets(2));
+      expect(find.byType(KaatoGlass), findsAtLeastNWidgets(3));
       await checkGuidelines(tester);
     }),
   );
@@ -189,7 +195,7 @@ void main() {
       await tester.tap(find.text('Quick start'));
       await tester.pumpAndSettle();
       expect(find.byType(BackdropFilter), findsNothing);
-      expect(find.byType(GlassToolbar), findsNothing);
+      expect(find.byType(KaatoGlass), findsNothing);
       final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
       expect(scaffold.extendBodyBehindAppBar, isFalse);
       final themed = Theme.of(tester.element(find.byType(Scaffold).last))

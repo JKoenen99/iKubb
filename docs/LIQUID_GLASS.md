@@ -1,66 +1,71 @@
 # Liquid Glass op iOS
 
-Apple's iOS 26-designtaal, toegepast op de iOS-build volgens de Human
-Interface Guidelines (pagina's *Materials*, *Adopting Liquid Glass*,
-*Toolbars*, *Buttons*, *Sheets*; gelezen op 2026-10-19). Flutter tekent
-zijn eigen UI en heeft het systeemmateriaal niet, dus de regels zijn
-nagebouwd in `lib/theme/glass.dart`; Android en web houden Material uit
-dezelfde widgetboom.
+Kaato gebruikt op iPhone en iPad de glascomponenten van Apple zelf. Flutter
+heeft geen Liquid Glass en het Flutter-team ontwikkelt het op dit moment niet
+([issue 170310](https://github.com/flutter/flutter/issues/170310)). Daarom
+zijn de zwevende onderdelen UIKit-componenten die in de Flutter-schermen
+staan. Nagelopen op 2026-12-31 tegen de HIG (*Materials*, *Toolbars*,
+*Buttons*, *Sheets*, *Menus*) en *Adopting Liquid Glass*.
 
-## Wat de HIG voorschrijft en hoe het is toegepast
+## Welk onderdeel waar
 
-| HIG-regel | Bron | Implementatie |
+| Onderdeel in Kaato | Component van Apple | Waar |
 |---|---|---|
-| Liquid Glass vormt een aparte laag voor navigatie en bedieningselementen; nooit in de contentlaag | Materials | Glas alleen op: app bar-knoppen, de onderste actiebalk, sheets, zwevende icoonknoppen. Kaarten, standen, het veld en de regels blijven gewoon content. |
-| Spaarzaam gebruiken, niet stapelen, max. ±3 groepen per toolbar | Adopting / Toolbars | Per scherm hooguit: één leading-schijf, één capsule met acties, één actiebalk. Nooit glas op glas. |
-| *Regular* voor tekstrijke chrome; *clear* alleen boven rijke media, dan met een donkere dimlaag van 35 % | Materials | `GlassVariant.regular` (surface-tint 72 %) voor bars, toolbars, sheets. `GlassVariant.clear` (forestDeep 35 %) alleen voor de knoppen boven het houtnerf-thuisscherm en het donkere scorebord. |
-| Content scrollt onder de bar door; scroll-edge-effect houdt de titel leesbaar | Adopting / Toolbars | `extendBodyBehindAppBar` op elk scherm; `KaatoAppBar` is transparant met een verloop van de achtergrondkleur als zachte scroll-edge. Lijsten beginnen onder de bar via de MediaQuery-inset en scrollen eronder door. |
-| Groepeer verwante acties in één container; iconen, monochroom; één primaire actie getint, trailing | Toolbars / Buttons | `GlassGroup`: alle bar-acties in één capsule (iconen, monochroom). In `GlassToolbar` worden tonal-knoppen monochroom glas; alleen de bevestigknop blijft getint, rechts. |
-| Capsule- en cirkelvormen, concentrisch met hun container | Adopting / Buttons | Theme op iOS: `StadiumBorder` voor Filled/Outlined/Text-knoppen en chips; glascontainers 26 pt superellips (`RoundedSuperellipseBorder`), sheets 34 pt. De segmentknop is bewust geen capsule: track 12 pt met een concentrische tegel van 8 pt (`docs/INPUTS.md`). |
-| Hit-regio minimaal 44×44 pt | Buttons | Ongewijzigd; `iOSTapTargetGuideline` getest op game, setup, settings. |
-| Sheets: grotere hoekradius, half sheets los van de schermrand, grabber, content piept eromheen | Adopting / Sheets | `glassSheet`: 8 pt inzet, 34 pt hoeken, eigen grabber, glazen oppervlak; regels- en feedback-sheet. |
-| Menu's nemen glas aan, met iconen | Adopting | `popupMenuTheme`: translucent, superellips 26 pt; de overflow-menu's hadden al iconen. |
-| Reduce Transparency / Increase Contrast: minder of geen transparantie, zichtbare randen | Adopting / Materials | Flutter geeft geen Reduce Transparency door; *Increase Contrast* (`MediaQuery.highContrast`) is het dichtstbijzijnde signaal en schakelt blur uit: dekkende oppervlakken met een duidelijkere rand (getest). |
-| Reduce Motion | Adopting | Geen glas-animaties toegevoegd; alle bestaande motion loopt al via `KaatoMotion.resolve`. |
-| Kleur spaarzaam in chrome; monochrome labels boven kleurrijke content | Toolbars / Buttons | Bar-iconen zijn `onSurface`; boven houtnerf birch-wit op donker glas. |
-| App-icoon in lagen (Icon Composer) | Adopting | Niet gedaan: vereist Xcode/Icon Composer op een Mac. Zie "Nog te doen". |
+| Knoppen in `KaatoAppBar` | `UINavigationBar` met `UIBarButtonItem`s; iOS groepeert ze zelf in één glasvorm | elk scherm |
+| Menu achter ⋯ en de taalkeuze | `UIMenu` | spel, instellingen |
+| `BottomActionBar`: hoofdactie | `UIButton.Configuration.prominentGlass()` | spel, nieuw spel, rondleiding |
+| `BottomActionBar`: tweede actie | `UIButton.Configuration.glass()` | spel |
+| `FloatingChromeButton` | `UIButton.Configuration.glass()` | Home, scorebord |
+| `glassSheet` (kort) | `UIGlassEffect(style: .regular)` | huisregels, feedback |
+| `confirmAdaptive` | `UIAlertController` | nieuw spel, geschiedenis wissen |
+
+Op iOS 15 tot en met 18 bestaat Liquid Glass niet; dezelfde componenten
+krijgen daar het uiterlijk van die versie.
+
+## Regels uit de HIG
+
+- **Alleen navigatie en bediening.** Kaarten, standen, kegels en regels zijn
+  content en krijgen geen glas.
+- **Nooit glas op glas.** De actieknoppen onderin zweven los, zonder balk.
+- **Altijd *regular*.** *Clear* is voor foto en video; de houtnerf op Home
+  is dat niet. Het scorebord is altijd donker en vraagt donker glas.
+- **Kleur alleen op de hoofdactie**, rechts. De rest is monochroom.
+- **Geen eigen achtergrond achter systeemonderdelen.** De titelbalk heeft
+  alleen een scroll-edge: de paginakleur die naar de rand toe dekkend wordt.
+- **Hoge sheets zijn dekkend** en zitten vast aan de rand (spelregels);
+  korte sheets zweven los en zijn glas.
+- **Standaardsymbolen**: SF Symbols op iOS, Material Icons elders.
 
 ## Opbouw
 
-- `lib/theme/glass.dart`
-  - `LiquidGlass.isCupertino` (iOS/macOS-idioom) en `isEnabled`
-    (idioom én geen Increase Contrast → echte blur).
-  - `KaatoGlass`: `ClipRSuperellipse` + `BackdropFilter`(blur 18) +
-    tint + specular rand (18 %) + sheen bovenaan + zachte schaduw.
-  - `GlassGroup` (capsule met knoppen), `GlassToolbar` (zwevende
-    actiebalk), `BottomActionBar` (toolbar op iOS, padding elders),
-    `glassSheet` (inzet-sheet met grabber), `glassIconButton`.
-- `lib/widgets/kaato_app_bar.dart`: de app bar voor alle schermen.
-- `lib/theme/kaato_theme.dart`: vormen en bar/menu/sheet-thema's
-  afhankelijk van `defaultTargetPlatform`.
-- Tokens in `lib/theme/tokens.dart`: `KaatoRadius.glass/sheet/capsule`,
-  `KaatoAlpha.glass*`, `KaatoMotion.glassBlur`.
+- `ios/Runner/NativeChrome.swift`: de UIKit-kant.
+- `lib/theme/native_chrome.dart`: `NativeChromeView` (platform view) en de
+  systeemmelding. `NativeChrome.isAvailable` is alleen waar op een echte
+  iPhone of iPad.
+- `lib/widgets/chrome_action.dart`, `bottom_action_bar.dart`,
+  `kaato_app_bar.dart`: één beschrijving per knop, met een Material-icoon en
+  een SF Symbol; het platform bepaalt hoe hij getekend wordt.
+- `lib/theme/glass.dart`: `KaatoGlass`, de nagetekende versie. Die is er
+  alleen voor de designsystem-preview, tests en macOS.
 
-## Native kant
+Schermen gebruiken alleen de widgets, nooit `NativeChromeView` zelf.
 
-Bouw met Xcode 26 of nieuwer: systeemonderdelen die niet door Flutter worden
-getekend (de deelsheet, toetsenbord, systeemdialogen, de Live Activity)
-krijgen Liquid Glass vanzelf. `UIDesignRequiresCompatibility` staat
-bewust niet in `Info.plist`.
+Titels blijven in Flutter vanwege het merklettertype.
 
-## Prestaties
+## Toegankelijkheid
 
-`BackdropFilter` is de duurste laag in Flutter. Per scherm staan er
-hooguit drie (leading, acties, actiebalk); sheets voegen er één toe.
-Profiel op een echt toestel vóór release; bij jank is `KaatoMotion.glassBlur`
-verlagen de eerste knop.
+UIKit volgt Reduce Transparency, Increase Contrast, Reduce Motion en de
+glasvoorkeur van de gebruiker vanzelf. Het thema dat in Kaato is gekozen
+wordt meegegeven, want dat kan afwijken van het systeem.
 
-## Nog te doen (niet vanuit deze omgeving)
+## Bewust niet
+
+- **Schakelaars en de segmentknop** zijn content en worden door Flutter
+  getekend. In iOS 26 krijgt een schakelaar glas zolang je hem aanraakt;
+  dat heeft Kaato niet.
+- **Een pakket van derden.** Het gaat om een handvol componenten; eigen code
+  op de publieke API's van Apple is kleiner dan zo'n afhankelijkheid.
+
+## Nog te doen
 
 - App-icoon in lagen maken met Icon Composer en in Xcode toevoegen.
-- Visuele controle op een iPhone met iOS 26 en met Reduce Transparency
-  aan; die instelling is in Flutter niet uitleesbaar, dus het dekkende
-  fallbackpad is alleen via Increase Contrast getest.
-- De `/designsystem`-pagina toont de glascomponenten met een
-  "Preview iOS chrome"-schakelaar (zie `DESIGN_SYSTEM.md`); een echte
-  blur-controle blijft toestelwerk.

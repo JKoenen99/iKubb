@@ -13,6 +13,8 @@ import '../rules/rule_illustrations.dart';
 import 'onboarding_state.dart';
 import '../../theme/glass.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/bottom_action_bar.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
 import '../../theme/typography.dart';
 
@@ -105,7 +107,13 @@ class _TourScreenState extends ConsumerState<TourScreen> {
       appBar: KaatoAppBar(
         actions: [
           // Skip stays visible on every card (SPEC.md §3.1).
-          TextButton(onPressed: () => _finish(context), child: Text(l10n.skip)),
+          ChromeAction(
+            label: l10n.skip,
+            icon: Icons.skip_next,
+            symbol: 'forward.end',
+            showLabel: true,
+            onPressed: () => _finish(context),
+          ),
         ],
       ),
       body: SafeArea(
@@ -144,13 +152,12 @@ class _TourScreenState extends ConsumerState<TourScreen> {
                   ],
                 ),
                 BottomActionBar(
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
+                  actions: [
+                    BottomAction(
+                      label: isLast ? l10n.startScoring : l10n.next,
                       onPressed: _next,
-                      child: Text(isLast ? l10n.startScoring : l10n.next),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),

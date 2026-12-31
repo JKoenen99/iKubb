@@ -33,7 +33,7 @@ void main() {
       expect(find.text('Confirm throw (+0)'), findsOneWidget);
 
       // ...stats is reachable from the game's overflow menu...
-      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.tap(find.byTooltip('Show menu'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Stats'));
       await tester.pumpAndSettle();
@@ -123,7 +123,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // New game from the overflow now needs consent.
-    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.tap(find.byTooltip('Show menu'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();
@@ -135,7 +135,7 @@ void main() {
     expect(find.text('5'), findsWidgets); // score still on the board
 
     // ...confirming resets it.
-    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.tap(find.byTooltip('Show menu'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();

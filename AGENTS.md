@@ -134,8 +134,8 @@ The rules behind every screen. Details in the docs listed per item.
   (FormCard, SettingCard, SwitchCard, ChoiceCard, StepperCard,
   SelectField, DashedAddButton, AvatarCircle, TintPill, RecentChip),
   `segmented_control.dart` via `AdaptiveChoice`, `SectionHeader`,
-  `settings_tiles.dart`, `KaatoAppBar`, the glass widgets in
-  `lib/theme/glass.dart`. A new or changed component gets a `Story` on
+  `settings_tiles.dart`, `KaatoAppBar`, `ChromeAction`,
+  `BottomActionBar`, `FloatingChromeButton`, `glassSheet`. A new or changed component gets a `Story` on
   the design-system page in the same branch (`docs/DESIGN_SYSTEM.md`).
 - **Inputs** follow one recipe: quiet fill, neutral line at rest, primary
   line on focus (`docs/INPUTS.md`). Pick-one choices use `AdaptiveChoice`
@@ -146,7 +146,9 @@ The rules behind every screen. Details in the docs listed per item.
   `primaryContainer` so their labels stay light (`docs/WOOD_PALETTE.md`).
   Foregrounds on colored fills come from `KaatoPalette.on(fill)`.
 - **Liquid Glass** only for chrome on iOS (bars, toolbars, sheets), never
-  for content, never glass on glass (`docs/LIQUID_GLASS.md`).
+  for content, never glass on glass. On a device it is always UIKit's own
+  component (`lib/theme/native_chrome.dart`), never a drawn imitation
+  (`docs/LIQUID_GLASS.md`).
 - **Accessibility is part of done:** WCAG 2.2 AA contrast (pinned in
   `test/palette_test.dart`), tap targets of at least 48 pt, a semantic
   label on every control, Reduce Motion through `KaatoMotion.resolve`.

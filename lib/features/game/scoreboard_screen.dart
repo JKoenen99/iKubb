@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/palette.dart';
-import '../../theme/glass.dart';
+import '../../theme/kaato_theme.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
+import '../../widgets/chrome_action.dart';
 import '../../widgets/dot_row.dart';
 import '../../widgets/keep_awake.dart';
 import '../../widgets/rolling_number.dart';
@@ -82,17 +83,17 @@ class _ScoreboardShell extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.topRight,
-                  child: Padding(
-                    padding: const EdgeInsets.all(KaatoSpacing.sm),
-                    child: glassIconButton(
-                      context,
-                      IconButton(
-                        tooltip: l10n.closeLabel,
+                  // Always on the dark field, whatever the app's theme.
+                  child: Theme(
+                    data: KaatoTheme.dark.copyWith(
+                      platform: Theme.of(context).platform,
+                    ),
+                    child: FloatingChromeButton(
+                      ChromeAction(
+                        label: l10n.closeLabel,
+                        icon: Icons.close,
+                        symbol: 'xmark',
                         onPressed: () => context.pop(),
-                        icon: const Icon(
-                          Icons.close,
-                          color: KaatoPalette.birchLight,
-                        ),
                       ),
                     ),
                   ),

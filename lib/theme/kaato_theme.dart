@@ -56,8 +56,7 @@ abstract final class KaatoTheme {
 
   /// iOS/macOS get the Liquid Glass idiom: capsule-shaped controls that
   /// are concentric with the glass bars holding them, bars with no
-  /// background of their own (the glass widgets provide it), translucent
-  /// menus. Android keeps the Material shapes.
+  /// background of their own (the chrome widgets provide it). Android keeps the Material shapes.
   static bool get _cupertino =>
       defaultTargetPlatform == TargetPlatform.iOS ||
       defaultTargetPlatform == TargetPlatform.macOS;
@@ -202,11 +201,10 @@ abstract final class KaatoTheme {
         borderRadius: BorderRadius.circular(KaatoRadius.xl),
       ),
     ),
-    // Menus: translucent, rounder, with icons (HIG: menus adopt glass).
+    // Drawn menus are opaque: nothing blurs what is behind them. On an
+    // iPhone or iPad the menus are UIKit's (see native_chrome.dart).
     popupMenuTheme: PopupMenuThemeData(
-      color: _cupertino
-          ? scheme.surface.withValues(alpha: KaatoAlpha.glassTint + 0.16)
-          : null,
+      color: _cupertino ? scheme.surface : null,
       elevation: _cupertino ? 2 : null,
       shape: _cupertino
           ? RoundedSuperellipseBorder(
