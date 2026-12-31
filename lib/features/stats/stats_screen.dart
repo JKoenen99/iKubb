@@ -66,7 +66,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const KaatoMascot(pose: MascotPose.oops, size: 120),
+              const KaatoMascot(pose: MascotPose.oops, size: 176),
               const SizedBox(height: KaatoSpacing.lg),
               Text(l10n.statsErrorBody),
               const SizedBox(height: KaatoSpacing.md),
@@ -83,7 +83,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const KaatoMascot(size: 120),
+                  const KaatoMascot(size: 176),
                   const SizedBox(height: KaatoSpacing.lg),
                   Text(l10n.noGamesYet),
                   const SizedBox(height: KaatoSpacing.lg),

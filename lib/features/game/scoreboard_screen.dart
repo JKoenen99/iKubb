@@ -92,7 +92,7 @@ class _ScoreboardShell extends StatelessWidget {
                         children: [
                           const KaatoMascot(
                             pose: MascotPose.cheer,
-                            size: 140,
+                            size: 240,
                             surface: Brightness.dark,
                           ),
                           Text(

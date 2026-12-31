@@ -87,7 +87,7 @@ class _TourScreenState extends ConsumerState<TourScreen> {
       title: l10n.ruleExactTitle,
       body: l10n.ruleExactBody,
       footer: _tourFeedback(l10n, 'number_kubb'),
-      child: const KaatoMascot(pose: MascotPose.cheer, size: 150),
+      child: const KaatoMascot(pose: MascotPose.cheer, size: 208),
     ),
   ];
 

@@ -114,5 +114,6 @@ abstract final class KaatoPalette {
   static const kaatoShirt = Color(0xFFD9502F);
   static const kaatoTrousers = Color(0xFF8A6A42);
   static const kaatoWood = Color(0xFFD6994F);
+  static const kaatoWoodRim = Color(0xFFE6B878);
   static const kaatoPinFace = Color(0xFFFBE6BC);
 }

@@ -173,7 +173,7 @@ class ShareCard extends StatelessWidget {
               children: [
                 const KaatoMascot(
                   pose: MascotPose.cheer,
-                  size: 110,
+                  size: 160,
                   surface: Brightness.light,
                 ),
                 const SizedBox(height: KaatoSpacing.sm),

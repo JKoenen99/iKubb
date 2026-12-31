@@ -36,7 +36,7 @@ class OnboardingScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const KaatoMascot(size: 160),
+                      const KaatoMascot(size: 232),
                       const SizedBox(height: KaatoSpacing.sm),
                       Text(
                         l10n.appTitle,

@@ -115,7 +115,7 @@ class CelebrationScaffold extends StatelessWidget {
         if (celebrate) ...[
           const KaatoMascot(
             pose: MascotPose.cheer,
-            size: 150,
+            size: 208,
             surface: Brightness.dark,
           ),
           const SizedBox(height: KaatoSpacing.md),

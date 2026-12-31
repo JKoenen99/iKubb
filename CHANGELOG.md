@@ -11,6 +11,8 @@ commit onderaan Settings.
   gedetailleerde tekening op Home en de oude Viking op alle andere plekken:
   welkom, uitleg, winst, reacties tijdens het spel, scorebord, statistieken
   en de deelkaart.
+- **Groter in beeld**: op Home is hij wat kleiner dan de oude tekening, op
+  alle andere plekken juist groter.
 - **Beter zichtbaar in het donker**: zijn muts en jas worden lichter op een
   donkere achtergrond.
 

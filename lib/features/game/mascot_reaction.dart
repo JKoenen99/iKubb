@@ -71,7 +71,7 @@ class _MascotReactionState extends State<MascotReaction>
           pose: widget.kind == ReactionKind.cheer
               ? MascotPose.cheer
               : MascotPose.oops,
-          size: 96,
+          size: 132,
         ),
       ),
     );

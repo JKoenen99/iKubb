@@ -7,6 +7,15 @@ import '../theme/typography.dart';
 
 enum MascotPose { idle, cheer, oops }
 
+/// The two heads still in the running, one per app icon candidate: the tall
+/// face of the throwing icon and the wide face of the close-up icon.
+/// Temporary: the one that loses is deleted with this switch.
+enum KaatoLook { tall, wide }
+
+const kaatoLook = bool.fromEnvironment('KAATO_WIDE')
+    ? KaatoLook.wide
+    : KaatoLook.tall;
+
 /// Kaato, the woodcutter: one flat, code-drawn character for the whole app
 /// and the app icon. Big shapes, no outlines, one shadow tint per shape and
 /// no texture, so he still reads at the size of an app icon.
@@ -73,10 +82,15 @@ class ThrowerKaato extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: AspectRatio(
-        aspectRatio: _ThrowerPainter.box.width / _ThrowerPainter.box.height,
-        child: CustomPaint(
-          painter: _ThrowerPainter(_Greens.on(Theme.of(context).brightness)),
+      // He leaves some air above him, so the title below stays the anchor.
+      child: FractionallySizedBox(
+        heightFactor: 0.8,
+        alignment: Alignment.bottomCenter,
+        child: AspectRatio(
+          aspectRatio: _ThrowerPainter.box.width / _ThrowerPainter.box.height,
+          child: CustomPaint(
+            painter: _ThrowerPainter(_Greens.on(Theme.of(context).brightness)),
+          ),
         ),
       ),
     );
@@ -141,7 +155,16 @@ abstract class _KaatoPainter extends CustomPainter {
     );
   }
 
-  void head(Canvas canvas, _Face face, {Offset gaze = Offset.zero}) {
+  void head(
+    Canvas canvas,
+    _Face face, {
+    Offset gaze = Offset.zero,
+    bool wink = false,
+  }) {
+    if (kaatoLook == KaatoLook.wide) {
+      _wideHead(canvas, face, gaze, wink);
+      return;
+    }
     final beard = Path()
       ..moveTo(-236, -80)
       ..lineTo(-236, 130)
@@ -184,7 +207,7 @@ abstract class _KaatoPainter extends CustomPainter {
     );
     oval(canvas, const Offset(0, 74), 46, 38, KaatoPalette.kaatoNose);
 
-    _eyes(canvas, face, gaze);
+    _eyes(canvas, face, gaze, wink: wink);
     _mouth(canvas, face);
 
     // Hat: dome, then the turned-up cuff.
@@ -212,23 +235,120 @@ abstract class _KaatoPainter extends CustomPainter {
     );
   }
 
-  void _eyes(Canvas canvas, _Face face, Offset gaze) {
-    for (final x in const [-94.0, 94.0]) {
-      switch (face) {
-        case _Face.happy:
-          canvas.drawPath(
-            Path()
-              ..moveTo(x - 42, 22)
-              ..quadraticBezierTo(x, -42, x + 42, 22),
-            stroke(KaatoPalette.ink, 26),
-          );
-        case _Face.startled:
-          oval(canvas, Offset(x, 0), 54, 58, KaatoPalette.white);
-          oval(canvas, Offset(x, 6) + gaze, 24, 27, KaatoPalette.ink);
-        case _Face.calm:
-          final eye = Offset(x, 4) + gaze;
-          oval(canvas, eye, 27, 36, KaatoPalette.ink);
-          oval(canvas, eye + const Offset(9, -12), 8, 10, KaatoPalette.white);
+  /// The close-up icon's face: wider than tall, the moustache rising to
+  /// the nose, the hat a low band.
+  void _wideHead(Canvas canvas, _Face face, Offset gaze, bool wink) {
+    shaded(
+      canvas,
+      rect(-300, -110, 300, 150),
+      KaatoPalette.mascotSkin,
+      rect(-300, -110, 300, -72),
+    );
+    shaded(
+      canvas,
+      Path()
+        ..moveTo(-300, 106)
+        ..quadraticBezierTo(-153, 130, -98, 77)
+        ..quadraticBezierTo(-54, 36, 0, 36)
+        ..quadraticBezierTo(54, 36, 98, 77)
+        ..quadraticBezierTo(153, 130, 300, 106)
+        ..lineTo(300, 190)
+        ..cubicTo(300, 330, 190, 392, 0, 392)
+        ..cubicTo(-190, 392, -300, 330, -300, 190)
+        ..close(),
+      KaatoPalette.kaatoBeard,
+      Path()
+        ..moveTo(200, 60)
+        ..lineTo(320, 60)
+        ..lineTo(320, 400)
+        ..lineTo(40, 400)
+        ..quadraticBezierTo(210, 330, 200, 60)
+        ..close(),
+    );
+    oval(canvas, const Offset(0, 30), 54, 44, KaatoPalette.kaatoNose);
+    _eyes(canvas, face, gaze, spread: 125, height: -34, wink: wink);
+    switch (face) {
+      case _Face.calm:
+        canvas.drawPath(
+          Path()
+            ..moveTo(-88, 153)
+            ..lineTo(88, 153)
+            ..quadraticBezierTo(81, 239, 0, 239)
+            ..quadraticBezierTo(-81, 239, -88, 153)
+            ..close(),
+          fill(KaatoPalette.birchLight),
+        );
+      case _Face.happy:
+        final open = Path()
+          ..moveTo(-124, 150)
+          ..lineTo(124, 150)
+          ..quadraticBezierTo(116, 300, 0, 300)
+          ..quadraticBezierTo(-116, 300, -124, 150)
+          ..close();
+        canvas
+          ..drawPath(open, fill(KaatoPalette.bark))
+          ..save()
+          ..clipPath(open)
+          ..drawRect(
+            const Rect.fromLTRB(-130, 146, 130, 198),
+            fill(KaatoPalette.birchLight),
+          )
+          ..restore();
+      case _Face.startled:
+        canvas.drawPath(
+          Path()
+            ..moveTo(-58, 226)
+            ..quadraticBezierTo(0, 176, 58, 226),
+          stroke(KaatoPalette.birchLight, 28),
+        );
+    }
+    shaded(
+      canvas,
+      Path()
+        ..moveTo(-292, -170)
+        ..cubicTo(-292, -330, -170, -396, 0, -396)
+        ..cubicTo(170, -396, 292, -330, 292, -170)
+        ..close(),
+      greens.deep,
+      Path()
+        ..moveTo(110, -410)
+        ..lineTo(320, -410)
+        ..lineTo(320, -160)
+        ..lineTo(210, -160)
+        ..quadraticBezierTo(240, -310, 110, -410)
+        ..close(),
+    );
+    shaded(
+      canvas,
+      rrect(-324, -246, 324, -100, 60),
+      greens.light,
+      rect(-340, -136, 340, -90),
+    );
+  }
+
+  void _eyes(
+    Canvas canvas,
+    _Face face,
+    Offset gaze, {
+    double spread = 94,
+    double height = 0,
+    bool wink = false,
+  }) {
+    for (final x in [-spread, spread]) {
+      if (face == _Face.happy || (wink && x > 0 && face == _Face.calm)) {
+        canvas.drawPath(
+          Path()
+            ..moveTo(x - 42, height + 22)
+            ..quadraticBezierTo(x, height - 42, x + 42, height + 22),
+          stroke(KaatoPalette.ink, 26),
+        );
+      } else if (face == _Face.startled) {
+        oval(canvas, Offset(x, height), 54, 58, KaatoPalette.white);
+        oval(canvas, Offset(x, height + 6) + gaze, 24, 27, KaatoPalette.ink);
+      } else {
+        final eye = Offset(x, height + 4) + gaze;
+        oval(canvas, eye, 27, 36, KaatoPalette.ink);
+        oval(canvas, eye + const Offset(9, -12), 8, 10, KaatoPalette.white);
       }
     }
   }
@@ -330,14 +450,17 @@ abstract class _KaatoPainter extends CustomPainter {
         style: KaatoType.heading(
           size: size,
           color: KaatoPalette.kaatoGreen,
-        ).copyWith(fontWeight: FontWeight.w800, height: 1),
+        ).copyWith(height: 1),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    // Baloo's digits sit a little above the middle of their line box.
+    // Centers the ink, not the line box: Baloo's digits sit well above the
+    // middle of their line and a touch left of it (measured from the font).
     text.paint(
       canvas,
-      center - Offset(text.width / 2, text.height / 2 - size * 0.02),
+      center -
+          Offset(text.width / 2 - size * 0.0125, text.height / 2) +
+          Offset(0, size * 0.1345),
     );
     text.dispose();
   }
@@ -364,8 +487,9 @@ abstract class _KaatoPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// The sawn end: pale wood inside a ring of bark-side wood.
   static void pinFace(Canvas canvas, Offset center, double radius) {
-    oval(canvas, center, radius, radius, KaatoPalette.kaatoWood);
+    oval(canvas, center, radius, radius, KaatoPalette.kaatoWoodRim);
     final inner = radius * 0.89;
     oval(canvas, center, inner, inner, KaatoPalette.kaatoPinFace);
   }
@@ -456,7 +580,12 @@ class _ThrowerPainter extends _KaatoPainter {
     canvas
       ..save()
       ..rotate(-0.1);
-    head(canvas, _Face.calm, gaze: const Offset(12, 10));
+    head(
+      canvas,
+      _Face.calm,
+      gaze: const Offset(12, 10),
+      wink: kaatoLook == KaatoLook.wide,
+    );
     canvas.restore();
 
     const throwing = Offset(-150, 640);
@@ -482,11 +611,12 @@ class _ThrowerPainter extends _KaatoPainter {
           edge(far, farRadius, 1),
         ], true),
       KaatoPalette.kaatoWood,
+      // The underside, tapering with the pin.
       Path()..addPolygon([
-        far + const Offset(-40, 40),
-        near + const Offset(-60, 160),
-        near + const Offset(0, 400),
-        far + const Offset(-100, 200),
+        edge(far, farRadius, 1),
+        edge(near, nearRadius, 1),
+        edge(near, nearRadius * 0.5, 1),
+        edge(far, farRadius * 0.5, 1),
       ], true),
     );
     _KaatoPainter.pinFace(canvas, near, nearRadius);

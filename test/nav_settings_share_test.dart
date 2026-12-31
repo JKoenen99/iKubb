@@ -98,7 +98,8 @@ void main() {
     await tester.tap(find.textContaining('Confirm throw'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Share'));
+    // In this small test window the overlay scrolls; Share starts below it.
+    await tester.tapVisible(find.text('Share'));
     await tester.pumpAndSettle();
 
     // The preview shows the branded result card with the standings.
