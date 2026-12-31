@@ -12,7 +12,7 @@ import '../theme/icons.dart';
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
-import 'viking_mascot.dart';
+import 'kaato_mascot.dart';
 import 'wood_grain.dart';
 
 /// One line on the result card: a side and its number.
@@ -171,7 +171,11 @@ class ShareCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const VikingMascot(pose: MascotPose.cheer, size: 110),
+                const KaatoMascot(
+                  pose: MascotPose.cheer,
+                  size: 110,
+                  surface: Brightness.light,
+                ),
                 const SizedBox(height: KaatoSpacing.sm),
                 Text(
                   banner,

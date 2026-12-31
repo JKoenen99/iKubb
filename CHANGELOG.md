@@ -4,6 +4,16 @@ Versies volgen `MAJOR.MINOR.PATCH+BUILD` uit `pubspec.yaml`; de regels
 staan in `AGENTS.md`. De app toont de versie en
 commit onderaan Settings.
 
+## 0.9.0 (14)
+
+- **Eén Kaato in de hele app**: de houthakker is nu overal dezelfde,
+  eenvoudige tekening in de stijl van het nieuwe app-icoon. Hij vervangt de
+  gedetailleerde tekening op Home en de oude Viking op alle andere plekken:
+  welkom, uitleg, winst, reacties tijdens het spel, scorebord, statistieken
+  en de deelkaart.
+- **Beter zichtbaar in het donker**: zijn muts en jas worden lichter op een
+  donkere achtergrond.
+
 ## 0.8.0 (13)
 
 - **Nieuwe iconen in de hele app**: alle iconen komen nu uit Phosphor, met

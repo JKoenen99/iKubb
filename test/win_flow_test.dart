@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
 import 'package:kaato/features/game/win_overlay.dart';
-import 'package:kaato/widgets/viking_mascot.dart';
+import 'package:kaato/widgets/kaato_mascot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -33,7 +33,7 @@ void main() {
 
     expect(find.byType(WinOverlay), findsOneWidget);
     expect(find.text('Anna wins!'), findsOneWidget);
-    expect(find.byType(VikingMascot), findsOneWidget);
+    expect(find.byType(KaatoMascot), findsOneWidget);
     // Final standings show both sides.
     expect(
       find.descendant(

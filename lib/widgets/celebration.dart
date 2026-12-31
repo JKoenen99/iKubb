@@ -4,7 +4,7 @@ import '../theme/palette.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
 import 'confetti.dart';
-import 'viking_mascot.dart';
+import 'kaato_mascot.dart';
 import 'wood_grain.dart';
 
 /// Buttons that sit on the dark celebration scrim — birch on forest.
@@ -113,7 +113,11 @@ class CelebrationScaffold extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (celebrate) ...[
-          const VikingMascot(pose: MascotPose.cheer, size: 150),
+          const KaatoMascot(
+            pose: MascotPose.cheer,
+            size: 150,
+            surface: Brightness.dark,
+          ),
           const SizedBox(height: KaatoSpacing.md),
         ],
         Semantics(liveRegion: true, child: banner),

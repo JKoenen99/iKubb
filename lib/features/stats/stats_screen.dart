@@ -7,7 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/home_leading.dart';
 import '../../widgets/section_header.dart';
 import '../../theme/palette.dart';
-import '../../widgets/viking_mascot.dart';
+import '../../widgets/kaato_mascot.dart';
 import 'game_records_repository.dart';
 import 'stats.dart';
 import '../../theme/glass.dart';
@@ -66,7 +66,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const VikingMascot(pose: MascotPose.oops, size: 120),
+              const KaatoMascot(pose: MascotPose.oops, size: 120),
               const SizedBox(height: KaatoSpacing.lg),
               Text(l10n.statsErrorBody),
               const SizedBox(height: KaatoSpacing.md),
@@ -83,7 +83,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const VikingMascot(size: 120),
+                  const KaatoMascot(size: 120),
                   const SizedBox(height: KaatoSpacing.lg),
                   Text(l10n.noGamesYet),
                   const SizedBox(height: KaatoSpacing.lg),

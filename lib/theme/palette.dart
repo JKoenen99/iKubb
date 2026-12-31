@@ -100,7 +100,19 @@ abstract final class KaatoPalette {
   static const slate = Color(0xFF546E7A);
   static const indigo = Color(0xFF4E5A9E);
 
-  // Mascot-only tones (skin + blush of the code-drawn Viking).
-  static const mascotSkin = Color(0xFFF0C9A5);
-  static const mascotBlush = Color(0x33A84A3F);
+  static const white = Color(0xFFFFFFFF); // eyes only, never a surface
+
+  // Kaato himself, shared with the app icon. The night greens keep hat and
+  // coat visible on dark surfaces.
+  static const mascotSkin = Color(0xFFF2BE98);
+  static const kaatoNose = Color(0xFFDE9A72);
+  static const kaatoBeard = Color(0xFFB4541E);
+  static const kaatoGreen = Color(0xFF23513D);
+  static const kaatoCuff = Color(0xFF3B7A5B);
+  static const kaatoGreenNight = Color(0xFF2F6B50);
+  static const kaatoCuffNight = Color(0xFF4F9A75);
+  static const kaatoShirt = Color(0xFFD9502F);
+  static const kaatoTrousers = Color(0xFF8A6A42);
+  static const kaatoWood = Color(0xFFD6994F);
+  static const kaatoPinFace = Color(0xFFFBE6BC);
 }

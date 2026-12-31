@@ -6,7 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../widgets/chrome_action.dart';
-import '../../widgets/thrower_kaato.dart';
+import '../../widgets/kaato_mascot.dart';
 import '../../widgets/wood_grain.dart';
 import '../game/game_controller.dart';
 import '../../theme/tokens.dart';

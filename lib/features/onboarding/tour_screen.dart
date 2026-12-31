@@ -5,7 +5,7 @@ import 'package:scoring_engine/scoring_engine.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../widgets/rolling_number.dart';
-import '../../widgets/viking_mascot.dart';
+import '../../widgets/kaato_mascot.dart';
 import '../feedback/feedback_event.dart';
 import '../feedback/feedback_prompt.dart';
 import '../game/pin_diagram.dart';
@@ -87,7 +87,7 @@ class _TourScreenState extends ConsumerState<TourScreen> {
       title: l10n.ruleExactTitle,
       body: l10n.ruleExactBody,
       footer: _tourFeedback(l10n, 'number_kubb'),
-      child: const VikingMascot(pose: MascotPose.cheer, size: 150),
+      child: const KaatoMascot(pose: MascotPose.cheer, size: 150),
     ),
   ];
 

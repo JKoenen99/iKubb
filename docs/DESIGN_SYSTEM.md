@@ -54,7 +54,7 @@ Componenten, per sectie:
 - **Overlays & dialogs**: confirmAdaptive; CelebrationScaffold;
   ConfettiBurst; ShareCard en showShareCardDialog.
 - **Game pieces**: PinDiagram.
-- **Illustration**: ThrowerKaato (PNG op Home); VikingMascot;
+- **Illustration**: ThrowerKaato (Home) en KaatoMascot (drie houdingen), allebei in code getekend in de stijl van het app-icoon;
   WoodGrainBackground; de regelillustraties.
 - **Behaviours**: KeepAwake; de LiquidGlass-gates; de paletfuncties
   (`on`, `woodAccent`, `woodGrain`, `danger`).

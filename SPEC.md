@@ -69,7 +69,7 @@ already know the game and just want an easy-to-use scoring app** and
 **(b) people who don't know the rules yet** — without making either sit
 through the other's path.
 
-1. **Welcome.** Brand moment: Viking illustration, app name, one-line
+1. **Welcome.** Brand moment: Kaato illustration, app name, one-line
    pitch — and an immediate audience fork: **"I know the rules — start
    scoring"** vs **"Teach me the game"**. The fork *is* the skip mechanism
    for experienced players: one tap and they're in game setup.
@@ -134,7 +134,7 @@ Shared scoring UX (both input modes):
   and win. Sound is *(planned)*.
 - **Win moment:** full-screen celebration **personalized to the winning
   player** — their name, avatar, and color star in the animation (the
-  Viking mascot cheers, leaf confetti falls over a scrim in the winner's
+  Kaato the woodcutter cheers, leaf confetti falls over a scrim in the winner's
   color; a horn
   fanfare is *(planned)*) — followed by final standings, rematch and
   share buttons, and once in a while a short feedback question
@@ -207,7 +207,7 @@ never waits for an animation.**
   instantly — motion decorates the change, it never delays it.
 - **Celebrate in the gaps.** Big moments (personalized win, comeback from
   overshoot, escaping elimination, a streak of high throws) get reactions
-  of the Viking mascot — played while players naturally pause, never
+  of Kaato — played while players naturally pause, never
   gating the next action.
 - **Micro-delight elsewhere.** Pins wobble and topple when tapped, score
   numbers roll like an odometer, miss dots pulse, avatars bounce on their
@@ -219,7 +219,7 @@ never waits for an animation.**
 - Implementation: Flutter's Impeller renderer with state-driven implicit
   animations for UI motion; every duration goes through
   `KaatoMotion.resolve`, which collapses it to zero under Reduce Motion.
-  The Viking mascot is code-drawn today (three poses); moving it to
+  Kaato is code-drawn today (three poses); moving it to
   **Rive** character animation is *(planned)* — the `rive` package is
   already a dependency. Everything is interruptible by design: animation
   follows state, never timed waits.
@@ -265,10 +265,10 @@ Histories from those builds load without their classic-kubb matches.
   Liquid Glass chrome on iOS (`docs/LIQUID_GLASS.md`). Every token and
   component is documented live on the design-system page
   (`docs/DESIGN_SYSTEM.md`).
-- **Illustration.** Code-drawn in Flutter, flat and minimal-line: the
-  Viking mascot with throwing stick (three poses), the pin set, rule
-  illustrations, wood grain. Home's hero is a hand-drawn PNG, Kaato
-  throwing the stick (`assets/character/`). Longship/rune flourishes, an
+- **Illustration.** Code-drawn in Flutter, flat and without outlines:
+  Kaato the woodcutter with a numbered pin (three poses), the pin set, rule
+  illustrations, wood grain. Home's hero shows him throwing the
+  pin, the same moment as the app icon. Longship/rune flourishes, an
   avatar set and a layered app icon are *(planned)*. One consistent style — limited
   palette, chunky rounded linework, no gradients.
 - **Materials.** Subtle wood-grain texture only on large brand surfaces
@@ -307,7 +307,7 @@ never break the layout:
    builds; no rewrite when the Android release happens.
 2. **Lots of animations** — Flutter's Impeller renderer is built for
    animation-heavy UIs, and **Rive** (Duolingo's character-animation tool)
-   drives the Viking mascot with runtime state machines.
+   drives Kaato with runtime state machines.
 3. **Monetization someday** — the `in_app_purchase` package wraps StoreKit 2
    and Google Play Billing behind a single API.
 

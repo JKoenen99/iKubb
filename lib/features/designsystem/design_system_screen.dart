@@ -24,8 +24,7 @@ import '../../widgets/segmented_control.dart';
 import '../../widgets/settings_tiles.dart';
 import '../../widgets/share_card.dart';
 import '../../widgets/side_card.dart';
-import '../../widgets/thrower_kaato.dart';
-import '../../widgets/viking_mascot.dart';
+import '../../widgets/kaato_mascot.dart';
 import '../../widgets/wood_grain.dart';
 import '../feedback/star_rating.dart';
 import '../game/pin_diagram.dart';
@@ -2114,13 +2113,12 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
       _anchor(_Section.illustration),
       const Story(
         name: 'ThrowerKaato',
-        source: 'widgets/thrower_kaato.dart',
+        source: 'widgets/kaato_mascot.dart',
         summary:
-            'Kaato throwing the stick: a hand-drawn PNG with a transparent '
-            'background (assets/character). Fills the space its parent gives '
-            'it and keeps its aspect ratio; on Home it takes everything the '
-            'title and buttons leave. Colours are baked in, so it looks the '
-            'same in both themes.',
+            'Kaato throwing pin 12 at you: the same moment and the same '
+            'drawing as the app icon. Code-drawn; fills the space its parent '
+            'gives it and keeps its proportions. The greens get lighter in '
+            'the dark theme.',
         usedIn: 'Home',
         variants: [
           Variant(
@@ -2131,25 +2129,31 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
         a11y: 'Decorative: excluded from semantics.',
       ),
       const Story(
-        name: 'VikingMascot',
-        source: 'widgets/viking_mascot.dart',
+        name: 'KaatoMascot',
+        source: 'widgets/kaato_mascot.dart',
         summary:
-            'The code-drawn Viking: flat, chunky linework, no gradients. '
-            'Three poses; idle on onboarding, cheer on a win, oops on a miss '
-            'streak. Text-free so it never needs localization.',
-        usedIn: 'Onboarding, win overlay, empty states',
+            'Kaato the woodcutter in the style of the app icon: big flat '
+            'shapes, no outlines, one shadow tint. Three poses; idle on '
+            'onboarding, cheer on a win, oops on an overshoot. Text-free '
+            'apart from the pin number, so it never needs localization.',
+        usedIn: 'Onboarding, win overlay, scoreboard, share card, empty states',
         props: [
           Prop('pose', 'MascotPose', 'idle, cheer, oops'),
           Prop('size', 'double', '120 by default'),
+          Prop(
+            'surface',
+            'Brightness?',
+            'What he stands on; the theme when null',
+          ),
         ],
         variants: [
           Variant(
             'Poses',
             Row(
               children: [
-                VikingMascot(size: 96),
-                VikingMascot(pose: MascotPose.cheer, size: 96),
-                VikingMascot(pose: MascotPose.oops, size: 96),
+                KaatoMascot(size: 96),
+                KaatoMascot(pose: MascotPose.cheer, size: 96),
+                KaatoMascot(pose: MascotPose.oops, size: 96),
               ],
             ),
           ),

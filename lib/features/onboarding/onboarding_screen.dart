@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/icons.dart';
 import '../../theme/palette.dart';
-import '../../widgets/viking_mascot.dart';
+import '../../widgets/kaato_mascot.dart';
 import '../../widgets/wood_grain.dart';
 import 'onboarding_state.dart';
 import '../../theme/tokens.dart';
@@ -36,7 +36,7 @@ class OnboardingScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const VikingMascot(size: 160),
+                      const KaatoMascot(size: 160),
                       const SizedBox(height: KaatoSpacing.sm),
                       Text(
                         l10n.appTitle,

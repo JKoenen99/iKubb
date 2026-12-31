@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../widgets/viking_mascot.dart';
+import '../../widgets/kaato_mascot.dart';
 
 /// What the mascot reacts to (SPEC.md §3.7 "celebrate in the gaps",
 /// UX audit finding #7).
@@ -67,7 +67,7 @@ class _MascotReactionState extends State<MascotReaction>
       child: ScaleTransition(
         scale: _scale,
         alignment: Alignment.bottomRight,
-        child: VikingMascot(
+        child: KaatoMascot(
           pose: widget.kind == ReactionKind.cheer
               ? MascotPose.cheer
               : MascotPose.oops,

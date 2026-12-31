@@ -13,7 +13,7 @@ import '../../widgets/chrome_action.dart';
 import '../../widgets/dot_row.dart';
 import '../../widgets/keep_awake.dart';
 import '../../widgets/rolling_number.dart';
-import '../../widgets/viking_mascot.dart';
+import '../../widgets/kaato_mascot.dart';
 import '../setup/player.dart' show playerColors;
 import 'game_controller.dart';
 
@@ -90,7 +90,11 @@ class _ScoreboardShell extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const VikingMascot(pose: MascotPose.cheer, size: 140),
+                          const KaatoMascot(
+                            pose: MascotPose.cheer,
+                            size: 140,
+                            surface: Brightness.dark,
+                          ),
                           Text(
                             l10n.winnerBanner(winnerName!),
                             textAlign: TextAlign.center,
