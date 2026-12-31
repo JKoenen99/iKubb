@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../theme/typography.dart';
 import '../game/pin_diagram.dart';
@@ -162,7 +163,7 @@ class _WoodArrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Icon(
-    Icons.arrow_forward,
+    KaatoIcons.forward,
     size: 20,
     color: KaatoPalette.woodAccent(Theme.of(context).brightness),
   );
@@ -176,7 +177,7 @@ class _Trophy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Icon(
-    Icons.emoji_events,
+    KaatoIcons.trophyFilled,
     size: size,
     color: KaatoPalette.woodAccent(Theme.of(context).brightness),
   );
@@ -291,7 +292,7 @@ class _LeaningPin extends StatelessWidget {
             right: 8,
             top: 0,
             child: Icon(
-              Icons.cancel,
+              KaatoIcons.missFilled,
               size: 26,
               color: KaatoPalette.danger(Theme.of(context).brightness),
             ),
@@ -319,7 +320,7 @@ class OvershootIllustration extends StatelessWidget {
         Text('47 + 8', style: style),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 10),
-          child: Icon(Icons.arrow_forward, size: 26, color: KaatoPalette.amber),
+          child: Icon(KaatoIcons.forward, size: 26, color: KaatoPalette.amber),
         ),
         Text('25', style: style.copyWith(color: KaatoPalette.amber)),
       ],
@@ -341,7 +342,7 @@ class MissDotsIllustration extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(4),
             child: Icon(
-              Icons.circle,
+              KaatoIcons.dotFilled,
               size: 18,
               color: KaatoPalette.danger(Theme.of(context).brightness),
             ),

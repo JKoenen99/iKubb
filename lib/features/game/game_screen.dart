@@ -23,6 +23,7 @@ import 'number_pad.dart';
 import 'pin_diagram.dart';
 import 'win_overlay.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/kaato_theme.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/bottom_action_bar.dart';
@@ -199,13 +200,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               actions: [
                 ChromeAction(
                   label: l10n.rules,
-                  icon: Icons.help_outline,
+                  icon: KaatoIcons.help,
                   symbol: 'questionmark',
                   onPressed: () => showRulesPanel(context),
                 ),
                 ChromeAction(
                   label: l10n.undo,
-                  icon: Icons.undo,
+                  icon: KaatoIcons.undo,
                   symbol: 'arrow.uturn.backward',
                   onPressed: game.throws.isEmpty
                       ? null
@@ -216,25 +217,25 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 ),
                 ChromeAction(
                   label: MaterialLocalizations.of(context).showMenuTooltip,
-                  icon: Icons.adaptive.more,
+                  icon: KaatoIcons.more,
                   symbol: 'ellipsis',
                   onPressed: null,
                   menu: [
                     ChromeMenuItem(
                       label: l10n.scoreboardMode,
-                      icon: Icons.scoreboard_outlined,
+                      icon: KaatoIcons.scoreboard,
                       symbol: 'rectangle.split.2x1',
                       onSelected: () => context.push('/scoreboard'),
                     ),
                     ChromeMenuItem(
                       label: l10n.stats,
-                      icon: Icons.bar_chart,
+                      icon: KaatoIcons.stats,
                       symbol: 'chart.bar',
                       onSelected: () => context.push('/stats'),
                     ),
                     ChromeMenuItem(
                       label: l10n.newGame,
-                      icon: Icons.restart_alt,
+                      icon: KaatoIcons.restart,
                       symbol: 'arrow.counterclockwise',
                       onSelected: _confirmNewGame,
                     ),
@@ -305,12 +306,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             options: [
               ChoiceOption(
                 value: InputMode.pins,
-                icon: Icons.touch_app_outlined,
+                icon: KaatoIcons.tap,
                 label: l10n.tapPins,
               ),
               ChoiceOption(
                 value: InputMode.pad,
-                icon: Icons.grid_view_rounded,
+                icon: KaatoIcons.board,
                 label: l10n.numberPad,
               ),
             ],

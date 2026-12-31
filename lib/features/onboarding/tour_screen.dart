@@ -12,6 +12,7 @@ import '../game/pin_diagram.dart';
 import '../rules/rule_illustrations.dart';
 import 'onboarding_state.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/bottom_action_bar.dart';
 import '../../widgets/chrome_action.dart';
@@ -109,7 +110,7 @@ class _TourScreenState extends ConsumerState<TourScreen> {
           // Skip stays visible on every card (SPEC.md §3.1).
           ChromeAction(
             label: l10n.skip,
-            icon: Icons.skip_next,
+            icon: KaatoIcons.skip,
             symbol: 'forward.end',
             showLabel: true,
             onPressed: () => _finish(context),

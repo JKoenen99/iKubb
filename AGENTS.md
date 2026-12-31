@@ -128,7 +128,8 @@ The rules behind every screen. Details in the docs listed per item.
 
 - **Tokens only.** Colors from `lib/theme/palette.dart`, everything else
   (spacing, radius, borders, alpha, motion, icon sizes, layout widths)
-  from `lib/theme/tokens.dart`, text from `lib/theme/typography.dart`. No
+  from `lib/theme/tokens.dart`, text from `lib/theme/typography.dart`, icons
+  from `lib/theme/icons.dart` (never Material's `Icons`). No
   raw literals in screens; only code-drawn artwork keeps its geometry.
 - **Components first.** Reuse what is in `lib/widgets/`: `form_cards.dart`
   (FormCard, SettingCard, SwitchCard, ChoiceCard, StepperCard,

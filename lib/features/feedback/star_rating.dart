@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../theme/tokens.dart';
 import '../settings/haptics.dart';
@@ -50,7 +51,7 @@ class StarRating extends ConsumerWidget {
                 onChanged(star);
               },
               icon: Icon(
-                star <= value ? Icons.star_rounded : Icons.star_outline_rounded,
+                star <= value ? KaatoIcons.starFilled : KaatoIcons.star,
                 color: star <= value ? KaatoPalette.amber : idle,
               ),
             ),

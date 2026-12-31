@@ -4,6 +4,12 @@ Versies volgen `MAJOR.MINOR.PATCH+BUILD` uit `pubspec.yaml`; de regels
 staan in `AGENTS.md`. De app toont de versie en
 commit onderaan Settings.
 
+## 0.8.0 (13)
+
+- **Nieuwe iconen in de hele app**: alle iconen komen nu uit Phosphor, met
+  dezelfde dunne, ronde lijn als op Spelregels. De knoppen in de balken op
+  iPhone en iPad blijven de symbolen van Apple.
+
 ## 0.7.0 (12)
 
 - **Rustigere spelregels**: de onderwerpen staan op één kaart met dunne

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/app_localizations.dart';
+import '../theme/icons.dart';
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -81,7 +82,7 @@ Future<void> showShareCardDialog(
                     boundaryKey,
                     origin: _rectOf(buttonContext),
                   ),
-                  icon: Icon(Icons.adaptive.share),
+                  icon: Icon(KaatoIcons.share),
                   label: Text(l10n.share),
                 ),
               ),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
@@ -90,7 +91,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
         actions: [
           ChromeAction(
             label: l10n.rules,
-            icon: Icons.help_outline,
+            icon: KaatoIcons.help,
             symbol: 'questionmark',
             onPressed: () => showRulesPanel(context),
           ),
@@ -243,11 +244,11 @@ class _PlayersSectionState extends ConsumerState<_PlayersSection> {
               ? IconButton(
                   tooltip: l10n.shuffleOrder,
                   onPressed: canShuffle ? controller.shuffleOrder : null,
-                  icon: const Icon(Icons.shuffle),
+                  icon: const Icon(KaatoIcons.shuffle),
                 )
               : TextButton.icon(
                   onPressed: canShuffle ? controller.shuffleOrder : null,
-                  icon: const Icon(Icons.shuffle, size: KaatoIconSize.sm),
+                  icon: const Icon(KaatoIcons.shuffle, size: KaatoIconSize.sm),
                   label: Text(l10n.shuffleOrder),
                 ),
         ),
@@ -493,7 +494,7 @@ class _PlayerRowState extends State<_PlayerRow> {
             tooltip: l10n.removePlayer(widget.player.name),
             onPressed: widget.onRemove,
             icon: Icon(
-              Icons.close,
+              KaatoIcons.close,
               color: scheme.onSurface.withValues(alpha: KaatoAlpha.faded),
             ),
           ),
@@ -582,7 +583,7 @@ class _TeamsSection extends ConsumerWidget {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               onPressed: setup.players.isEmpty ? null : controller.swapTeams,
-              icon: const Icon(Icons.swap_vert, size: KaatoIconSize.sm),
+              icon: const Icon(KaatoIcons.swap, size: KaatoIconSize.sm),
               label: Text(l10n.swapTeams),
             ),
           ),
@@ -746,7 +747,7 @@ class _SummaryBar extends ConsumerWidget {
       actions: [
         BottomAction(
           label: l10n.startGame,
-          icon: Icons.arrow_forward,
+          icon: KaatoIcons.forward,
           symbol: 'arrow.forward',
           onPressed: problem == null ? onStart : null,
         ),

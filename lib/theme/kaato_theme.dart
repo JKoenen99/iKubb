@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
+import 'icons.dart';
 import 'palette.dart';
 import 'tokens.dart';
 import 'typography.dart';
@@ -121,6 +122,10 @@ abstract final class KaatoTheme {
     ),
     textSelectionTheme: TextSelectionThemeData(cursorColor: scheme.primary),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant),
+    // The framework's own back button, in the same icon set.
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const Icon(KaatoIcons.back),
+    ),
     scaffoldBackgroundColor: scheme.surface,
     // Outdoor-first ergonomics: oversized touch targets everywhere.
     materialTapTargetSize: MaterialTapTargetSize.padded,

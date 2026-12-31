@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/icons.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
 
@@ -152,7 +153,7 @@ class Story extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
-                  Icons.accessibility_new,
+                  KaatoIcons.accessibility,
                   size: KaatoIconSize.sm,
                   color: faded,
                 ),

@@ -8,6 +8,7 @@ import 'package:kaato/features/feedback/feedback_prompt.dart';
 import 'package:kaato/features/feedback/feedback_repository.dart';
 import 'package:kaato/features/feedback/feedback_sink.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -180,7 +181,7 @@ void main() {
     final sink = RecordingSink();
     await pumpApp(tester, sink: sink, review: RecordingStoreReview());
 
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(KaatoIcons.settings));
     await tester.pumpAndSettle();
     // Settings is a lazy ListView: scroll the row into existence first.
     await tester.scrollUntilVisible(

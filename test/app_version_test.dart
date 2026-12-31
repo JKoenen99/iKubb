@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
 import 'package:kaato/features/settings/app_version.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -48,7 +49,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(KaatoIcons.settings));
     await tester.pumpAndSettle();
     final footer = find.text('Version 0.2.0 (2), commit 58cf66b');
     await tester.scrollUntilVisible(

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> pumpHome(WidgetTester tester) async {
@@ -41,7 +41,7 @@ void main() {
 
   testWidgets('settings meets guidelines', (tester) async {
     await pumpHome(tester);
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(KaatoIcons.settings));
     await tester.pumpAndSettle();
     await checkGuidelines(tester);
   });

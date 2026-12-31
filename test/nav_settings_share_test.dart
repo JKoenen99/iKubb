@@ -5,6 +5,7 @@ import 'package:kaato/app.dart';
 import 'package:kaato/widgets/form_cards.dart';
 import 'package:kaato/widgets/share_card.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -42,7 +43,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // ...and the home leading always exits the game.
-      await tester.tap(find.byIcon(Icons.home_outlined));
+      await tester.tap(find.byIcon(KaatoIcons.home));
       await tester.pumpAndSettle();
       expect(find.text('Quick start'), findsOneWidget);
 
@@ -61,7 +62,7 @@ void main() {
   ) async {
     await pumpHome(tester);
 
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(KaatoIcons.settings));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
 

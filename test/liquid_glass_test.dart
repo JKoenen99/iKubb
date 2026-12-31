@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
 import 'package:kaato/theme/glass.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:kaato/theme/palette.dart';
 import 'package:kaato/widgets/kaato_app_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -115,7 +116,7 @@ void main() {
           ?.resolve({});
       expect(themed ?? shape, isA<StadiumBorder>());
 
-      await tester.tap(find.byIcon(Icons.help_outline));
+      await tester.tap(find.byIcon(KaatoIcons.help));
       await tester.pumpAndSettle();
       expect(find.text('Scoring'), findsOneWidget);
       // Near full height a sheet is opaque, as the system draws it.
@@ -137,7 +138,7 @@ void main() {
       final glyph = tester.renderObject<RenderParagraph>(
         find
             .descendant(
-              of: find.byIcon(Icons.settings_outlined),
+              of: find.byIcon(KaatoIcons.settings),
               matching: find.byType(RichText),
             )
             .first,
@@ -150,7 +151,7 @@ void main() {
     'iOS: settings scrolls beneath the bar and stays accessible',
     (tester) => onPlatform(TargetPlatform.iOS, () async {
       await pumpHome(tester);
-      await tester.tap(find.byIcon(Icons.settings_outlined));
+      await tester.tap(find.byIcon(KaatoIcons.settings));
       await tester.pumpAndSettle();
       final list = tester.widget<ListView>(find.byType(ListView));
       final padding = list.padding!.resolve(TextDirection.ltr);

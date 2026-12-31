@@ -5,6 +5,7 @@ import 'package:kaato/app.dart';
 import 'package:kaato/features/game/game_screen.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
 import 'package:kaato/features/stats/game_records_repository.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -94,7 +95,7 @@ void main() {
     expect(find.text('Needs exactly 45'), findsNothing); // Anna threw 5...
     expect(find.text('Needs exactly 50'), findsOneWidget); // Björn's turn
     // Undo history survived the restore.
-    await tester.tap(find.byIcon(Icons.undo));
+    await tester.tap(find.byIcon(KaatoIcons.undo));
     await tester.pumpAndSettle();
     expect(find.text('Needs exactly 50'), findsWidgets);
   });

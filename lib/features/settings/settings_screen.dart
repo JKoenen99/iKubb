@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
 import '../../widgets/kaato_app_bar.dart';
@@ -68,7 +69,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: l10n.settingsAppearance,
                     children: [
                       SettingsChoiceTile(
-                        icon: Icons.brightness_6_outlined,
+                        icon: KaatoIcons.theme,
                         title: l10n.theme,
                         below: AdaptiveChoice<ThemeMode>(
                           options: [
@@ -90,7 +91,7 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                       ),
                       SettingsChoiceTile(
-                        icon: Icons.language,
+                        icon: KaatoIcons.language,
                         title: l10n.language,
                         below: SelectField<String>(
                           value: locale?.languageCode ?? '',
@@ -114,7 +115,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: l10n.settingsDuringPlay,
                     children: [
                       SettingsSwitchTile(
-                        icon: Icons.vibration,
+                        icon: KaatoIcons.haptics,
                         title: l10n.haptics,
                         value: ref.watch(hapticsEnabledProvider),
                         onChanged: ref
@@ -122,7 +123,7 @@ class SettingsScreen extends ConsumerWidget {
                             .set,
                       ),
                       SettingsSwitchTile(
-                        icon: Icons.visibility_outlined,
+                        icon: KaatoIcons.keepAwake,
                         title: l10n.keepAwake,
                         value: ref.watch(keepAwakeProvider),
                         onChanged: ref.read(keepAwakeProvider.notifier).set,
@@ -133,12 +134,12 @@ class SettingsScreen extends ConsumerWidget {
                     title: l10n.settingsLearn,
                     children: [
                       SettingsNavTile(
-                        icon: Icons.menu_book_outlined,
+                        icon: KaatoIcons.rules,
                         title: l10n.rules,
                         onTap: () => context.push('/rules'),
                       ),
                       SettingsNavTile(
-                        icon: Icons.school_outlined,
+                        icon: KaatoIcons.learn,
                         title: l10n.teachMe,
                         onTap: () => context.push('/tour'),
                       ),
@@ -148,7 +149,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: l10n.feedbackSection,
                     children: [
                       SettingsNavTile(
-                        icon: Icons.rate_review_outlined,
+                        icon: KaatoIcons.feedback,
                         title: l10n.feedbackGive,
                         subtitle: l10n.feedbackGiveSubtitle,
                         onTap: () async {
@@ -169,7 +170,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: l10n.settingsAbout,
                     children: [
                       SettingsNavTile(
-                        icon: Icons.description_outlined,
+                        icon: KaatoIcons.licenses,
                         title: l10n.licensesLabel,
                         onTap: () => showLicensePage(
                           context: context,
@@ -182,7 +183,7 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       // The living design-system catalog (docs/DESIGN_SYSTEM.md).
                       SettingsNavTile(
-                        icon: Icons.palette_outlined,
+                        icon: KaatoIcons.palette,
                         title: l10n.designSystemLabel,
                         onTap: () => context.push('/designsystem'),
                       ),

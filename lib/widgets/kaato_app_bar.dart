@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/glass.dart';
+import '../theme/icons.dart';
 import '../theme/native_chrome.dart';
 import '../theme/tokens.dart';
 import 'chrome_action.dart';
@@ -45,7 +46,7 @@ class KaatoAppBar extends StatelessWidget implements PreferredSizeWidget {
     if (!canGoBack(context)) return null;
     return ChromeAction(
       label: MaterialLocalizations.of(context).backButtonTooltip,
-      icon: Icons.arrow_back_ios_new,
+      icon: KaatoIcons.back,
       symbol: 'chevron.backward',
       onPressed: () => Navigator.of(context).maybePop(),
       button: const BackButton(),

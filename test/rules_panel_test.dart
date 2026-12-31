@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
 import 'package:kaato/features/rules/rules_view.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -25,7 +26,7 @@ void main() {
   ) async {
     await pumpToGame(tester);
 
-    await tester.tap(find.byIcon(Icons.help_outline));
+    await tester.tap(find.byIcon(KaatoIcons.help));
     await tester.pumpAndSettle();
 
     // Categorized rows, collapsed by default (progressive disclosure).
@@ -61,7 +62,7 @@ void main() {
   testWidgets('category rows announce whether they are open', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpToGame(tester);
-    await tester.tap(find.byIcon(Icons.help_outline));
+    await tester.tap(find.byIcon(KaatoIcons.help));
     await tester.pumpAndSettle();
 
     final row = find.bySemanticsLabel('Setup & field');
@@ -79,7 +80,7 @@ void main() {
 
   testWidgets('search flattens to matching rule cards', (tester) async {
     await pumpToGame(tester);
-    await tester.tap(find.byIcon(Icons.help_outline));
+    await tester.tap(find.byIcon(KaatoIcons.help));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField).first, 'leaning');
@@ -96,7 +97,10 @@ void main() {
     await tester.tap(find.text('Miss'));
     await tester.pumpAndSettle();
     // Tap the miss-streak dots on the player card.
-    await tester.tap(find.byIcon(Icons.circle).first, warnIfMissed: false);
+    await tester.tap(
+      find.byIcon(KaatoIcons.dotFilled).first,
+      warnIfMissed: false,
+    );
     await tester.pumpAndSettle();
 
     // Panel opens with the misses category already expanded.

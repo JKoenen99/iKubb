@@ -42,9 +42,8 @@ krijgen daar het uiterlijk van die versie.
   ongedaan maken is de weg terug na een verkeerde winnende worp.
 - **Hoge sheets zijn dekkend** en zitten vast aan de rand (spelregels);
   korte sheets zweven los en zijn glas.
-- **Standaardsymbolen** in knoppen en balken: SF Symbols op iOS, Material
-  Icons elders. Iconen in de content van Spelregels komen uit Phosphor
-  (`lib/theme/icons.dart`).
+- **Standaardsymbolen** in knoppen en balken op iOS: SF Symbols. Alle
+  andere iconen komen uit Phosphor (`lib/theme/icons.dart`).
 
 ## Opbouw
 
@@ -53,7 +52,7 @@ krijgen daar het uiterlijk van die versie.
   systeemmelding. `NativeChrome.isAvailable` is alleen waar op een echte
   iPhone of iPad.
 - `lib/widgets/chrome_action.dart`, `bottom_action_bar.dart`,
-  `kaato_app_bar.dart`: één beschrijving per knop, met een Material-icoon en
+  `kaato_app_bar.dart`: één beschrijving per knop, met een Phosphor-icoon en
   een SF Symbol; het platform bepaalt hoe hij getekend wordt.
 - `lib/theme/glass.dart`: `KaatoGlass`, de nagetekende versie. Die is er
   alleen voor de designsystem-preview, tests en macOS.

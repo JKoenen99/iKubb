@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/l10n/app_localizations.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:kaato/widgets/confirm_dialog.dart';
 import 'package:kaato/widgets/dot_row.dart';
 import 'package:kaato/widgets/section_header.dart';
@@ -29,8 +30,8 @@ void main() {
     );
 
     // Filled vs outlined — never color alone.
-    expect(find.byIcon(Icons.circle), findsNWidgets(2));
-    expect(find.byIcon(Icons.circle_outlined), findsOneWidget);
+    expect(find.byIcon(KaatoIcons.dotFilled), findsNWidgets(2));
+    expect(find.byIcon(KaatoIcons.dot), findsOneWidget);
     // One merged summary for assistive tech.
     expect(find.bySemanticsLabel('2 of 3'), findsOneWidget);
   });
@@ -86,12 +87,12 @@ void main() {
           children: [
             const SectionHeader('Players'),
             SettingsNavTile(
-              icon: Icons.menu_book_outlined,
+              icon: KaatoIcons.rules,
               title: 'Rules',
               onTap: () => tapped = true,
             ),
             SettingsSwitchTile(
-              icon: Icons.vibration,
+              icon: KaatoIcons.haptics,
               title: 'Haptics',
               value: true,
               onChanged: (_) {},

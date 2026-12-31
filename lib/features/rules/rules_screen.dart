@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/home_leading.dart';
 import 'rules_view.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
@@ -27,7 +28,7 @@ class RulesScreen extends StatelessWidget {
           // Replay the "Teach me the game" tour any time (SPEC.md §3.1).
           ChromeAction(
             label: l10n.teachMe,
-            icon: Icons.school_outlined,
+            icon: KaatoIcons.learn,
             symbol: 'graduationcap',
             onPressed: () => context.push('/tour'),
           ),

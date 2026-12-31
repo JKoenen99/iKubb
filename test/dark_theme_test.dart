@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
 import 'package:kaato/features/settings/settings_controller.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:kaato/theme/palette.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -73,7 +74,7 @@ void main() {
     tester,
   ) async {
     await pumpDark(tester);
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(KaatoIcons.settings));
     await tester.pumpAndSettle();
     // Segmented control: the active label is full birch on the raised
     // tile, the others birch at 70% on the track; never ink.

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../widgets/chrome_action.dart';
 import '../../widgets/thrower_kaato.dart';
@@ -45,7 +46,7 @@ class HomeScreen extends ConsumerWidget {
               child: FloatingChromeButton(
                 ChromeAction(
                   label: l10n.settings,
-                  icon: Icons.settings_outlined,
+                  icon: KaatoIcons.settings,
                   symbol: 'gearshape',
                   onPressed: () => context.push('/settings'),
                 ),
@@ -88,7 +89,7 @@ class HomeScreen extends ConsumerWidget {
                           if (resumable)
                             FilledButton.icon(
                               onPressed: () => context.go('/game'),
-                              icon: const Icon(Icons.play_arrow),
+                              icon: const Icon(KaatoIcons.play),
                               label: Text(
                                 l10n.resumeGameSummary(resumeSummary),
                                 maxLines: 1,

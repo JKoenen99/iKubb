@@ -11,6 +11,7 @@ import '../../widgets/viking_mascot.dart';
 import 'game_records_repository.dart';
 import 'stats.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/chrome_action.dart';
 import '../../widgets/kaato_app_bar.dart';
@@ -52,7 +53,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           if (history.value?.isNotEmpty ?? false)
             ChromeAction(
               label: l10n.clearHistory,
-              icon: Icons.delete_sweep_outlined,
+              icon: KaatoIcons.clearAll,
               symbol: 'trash',
               onPressed: () => _confirmClearHistory(context, ref, l10n),
             ),
@@ -149,7 +150,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                               ),
                             ),
                             child: const Icon(
-                              Icons.delete_outline,
+                              KaatoIcons.delete,
                               color: KaatoPalette.birchLight,
                             ),
                           ),
@@ -297,7 +298,7 @@ class _HistoryTile extends StatelessWidget {
       child: ListTile(
         contentPadding: EdgeInsets.zero,
         leading: Icon(
-          Icons.emoji_events,
+          KaatoIcons.trophyFilled,
           color: KaatoPalette.woodAccent(Theme.of(context).brightness),
         ),
         title: Text(summary, maxLines: 1, overflow: TextOverflow.ellipsis),

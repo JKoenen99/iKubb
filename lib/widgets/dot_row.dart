@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/icons.dart';
 import '../theme/tokens.dart';
 
 /// The one way to show progress dots (misses toward elimination).
@@ -40,7 +41,7 @@ class DotRow extends StatelessWidget {
               Padding(
                 padding: padding,
                 child: Icon(
-                  i < filled ? Icons.circle : Icons.circle_outlined,
+                  i < filled ? KaatoIcons.dotFilled : KaatoIcons.dot,
                   size: size,
                   color: i < filled ? activeColor : idleColor,
                 ),

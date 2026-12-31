@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:scoring_engine/scoring_engine.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../theme/typography.dart';
 import '../../theme/tokens.dart';
@@ -93,7 +94,7 @@ class WinOverlay extends ConsumerWidget {
             ],
             winnerColor: winnerColor,
           ),
-          icon: Icon(Icons.adaptive.share),
+          icon: Icon(KaatoIcons.share),
           child: Text(l10n.share),
         ),
         OverlayOutlinedButton(

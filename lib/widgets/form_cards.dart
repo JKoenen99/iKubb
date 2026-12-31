@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../theme/icons.dart';
 import '../theme/native_chrome.dart';
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
@@ -136,7 +137,7 @@ class SettingCard extends StatelessWidget {
           trailing ??
               (onTap == null
                   ? const SizedBox.shrink()
-                  : Icon(Icons.chevron_right, color: scheme.onSurface)),
+                  : Icon(KaatoIcons.disclosure, color: scheme.onSurface)),
         ],
       ),
     );
@@ -307,7 +308,7 @@ class StepperCard extends StatelessWidget {
           ),
           const SizedBox(width: KaatoSpacing.sm),
           _RoundIconButton(
-            icon: Icons.remove,
+            icon: KaatoIcons.minus,
             tooltip: decreaseLabel,
             onPressed: value - step >= min
                 ? () => onChanged(value - step)
@@ -339,7 +340,7 @@ class StepperCard extends StatelessWidget {
             ),
           ),
           _RoundIconButton(
-            icon: Icons.add,
+            icon: KaatoIcons.add,
             tooltip: increaseLabel,
             onPressed: value + step <= max
                 ? () => onChanged(value + step)
@@ -465,7 +466,7 @@ class DashedAddButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  Icons.add,
+                  KaatoIcons.add,
                   size: KaatoIconSize.md,
                   color: scheme.onSurface,
                 ),
@@ -558,7 +559,7 @@ class SelectField<T> extends StatelessWidget {
                 ],
                 Expanded(child: Text(o.label)),
                 if (o.value == value)
-                  const Icon(Icons.check, size: KaatoIconSize.md),
+                  const Icon(KaatoIcons.check, size: KaatoIconSize.md),
               ],
             ),
           ),
@@ -582,7 +583,7 @@ class SelectField<T> extends StatelessWidget {
         onTap: () => _open(context),
         child: InputDecorator(
           decoration: const InputDecoration(
-            suffixIcon: Icon(Icons.expand_more),
+            suffixIcon: Icon(KaatoIcons.expand),
           ),
           child: ExcludeSemantics(
             child: Text(

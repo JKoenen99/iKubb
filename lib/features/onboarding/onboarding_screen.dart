@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../widgets/viking_mascot.dart';
 import '../../widgets/wood_grain.dart';
@@ -57,7 +58,7 @@ class OnboardingScreen extends StatelessWidget {
                           markOnboardingSeen();
                           context.go('/tour');
                         },
-                        icon: const Icon(Icons.school_outlined),
+                        icon: const Icon(KaatoIcons.learn),
                         label: Text(l10n.teachMe),
                       ),
                     ],

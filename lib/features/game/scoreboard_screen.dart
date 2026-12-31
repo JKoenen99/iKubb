@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../theme/kaato_theme.dart';
 import '../../theme/tokens.dart';
@@ -118,7 +119,7 @@ class _ScoreboardShell extends StatelessWidget {
                       child: FloatingChromeButton(
                         ChromeAction(
                           label: l10n.closeLabel,
-                          icon: Icons.close,
+                          icon: KaatoIcons.close,
                           symbol: 'xmark',
                           onPressed: () => context.pop(),
                         ),

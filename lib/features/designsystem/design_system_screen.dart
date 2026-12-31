@@ -559,14 +559,14 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                         title: const Text('New game'),
                         leading: ChromeAction(
                           label: 'Home',
-                          icon: Icons.home_outlined,
+                          icon: KaatoIcons.home,
                           symbol: 'house',
                           onPressed: () {},
                         ),
                         actions: [
                           ChromeAction(
                             label: 'Help',
-                            icon: Icons.help_outline,
+                            icon: KaatoIcons.help,
                             symbol: 'questionmark',
                             onPressed: () {},
                           ),
@@ -630,7 +630,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                       FloatingChromeButton(
                         ChromeAction(
                           label: 'Settings',
-                          icon: Icons.settings_outlined,
+                          icon: KaatoIcons.settings,
                           symbol: 'gearshape',
                           onPressed: () {},
                         ),
@@ -763,13 +763,13 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                 FilledButton.icon(
                   onPressed: () {},
                   iconAlignment: IconAlignment.end,
-                  icon: const Icon(Icons.arrow_forward),
+                  icon: const Icon(KaatoIcons.forward),
                   label: const Text('Start game'),
                 ),
                 const FilledButton(onPressed: null, child: Text('Disabled')),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.shuffle, size: KaatoIconSize.sm),
+                  icon: const Icon(KaatoIcons.shuffle, size: KaatoIconSize.sm),
                   label: const Text('Shuffle order'),
                 ),
               ],
@@ -784,17 +784,17 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                 IconButton(
                   tooltip: 'Remove',
                   onPressed: () {},
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(KaatoIcons.close),
                 ),
                 IconButton.filledTonal(
                   tooltip: 'Increase',
                   onPressed: () {},
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(KaatoIcons.add),
                 ),
                 IconButton.filled(
                   tooltip: 'Confirm',
                   onPressed: () {},
-                  icon: const Icon(Icons.check),
+                  icon: const Icon(KaatoIcons.check),
                 ),
               ],
             ),
@@ -894,8 +894,8 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
             TextField(
               controller: TextEditingController(text: 'Elimination'),
               decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
-                suffixIcon: Icon(Icons.clear),
+                prefixIcon: Icon(KaatoIcons.search),
+                suffixIcon: Icon(KaatoIcons.close),
               ),
             ),
           ),
@@ -986,14 +986,10 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
             'Icon and label',
             SegmentedControl<int>(
               options: const [
-                ChoiceOption(
-                  value: 0,
-                  icon: Icons.touch_app_outlined,
-                  label: 'Tap pins',
-                ),
+                ChoiceOption(value: 0, icon: KaatoIcons.tap, label: 'Tap pins'),
                 ChoiceOption(
                   value: 1,
-                  icon: Icons.grid_view_rounded,
+                  icon: KaatoIcons.board,
                   label: 'Number pad',
                 ),
               ],
@@ -1346,7 +1342,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                   onTap: () {},
                 ),
                 SettingCard(
-                  leading: const Icon(Icons.flag_outlined),
+                  leading: const Icon(KaatoIcons.flag),
                   title: 'Target score',
                   trailing: TintPill(
                     label: '50',
@@ -1387,7 +1383,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
               title: 'Appearance',
               children: [
                 SettingsChoiceTile(
-                  icon: Icons.brightness_6_outlined,
+                  icon: KaatoIcons.theme,
                   title: 'Theme',
                   below: AdaptiveChoice<int>(
                     options: const [
@@ -1400,13 +1396,13 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                   ),
                 ),
                 SettingsSwitchTile(
-                  icon: Icons.vibration,
+                  icon: KaatoIcons.haptics,
                   title: 'Haptics',
                   value: true,
                   onChanged: (_) {},
                 ),
                 SettingsNavTile(
-                  icon: Icons.menu_book_outlined,
+                  icon: KaatoIcons.rules,
                   title: 'Rules',
                   subtitle: 'Number kubb',
                   onTap: () {},
@@ -1699,7 +1695,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                       IconButton(
                         tooltip: l10n.removePlayer('Jasper'),
                         onPressed: () {},
-                        icon: const Icon(Icons.close),
+                        icon: const Icon(KaatoIcons.close),
                       ),
                     ],
                   ),
@@ -1732,7 +1728,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                       IconButton(
                         tooltip: l10n.removePlayer('Player 2'),
                         onPressed: () {},
-                        icon: const Icon(Icons.close),
+                        icon: const Icon(KaatoIcons.close),
                       ),
                     ],
                   ),
@@ -2211,12 +2207,12 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
             Row(
               children: [
                 Icon(
-                  Icons.arrow_forward,
+                  KaatoIcons.forward,
                   color: KaatoPalette.woodAccent(scheme.brightness),
                 ),
                 const SizedBox(width: KaatoSpacing.md),
                 Icon(
-                  Icons.emoji_events,
+                  KaatoIcons.trophyFilled,
                   color: KaatoPalette.woodAccent(scheme.brightness),
                 ),
                 const SizedBox(width: KaatoSpacing.md),

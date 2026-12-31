@@ -5,6 +5,7 @@ import 'package:kaato/app.dart';
 import 'package:kaato/features/designsystem/design_system_screen.dart';
 import 'package:kaato/features/onboarding/onboarding_state.dart';
 import 'package:kaato/features/settings/settings_controller.dart';
+import 'package:kaato/theme/icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -26,7 +27,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(KaatoIcons.settings));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Design system'),
