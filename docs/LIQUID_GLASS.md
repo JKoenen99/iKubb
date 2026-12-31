@@ -32,6 +32,14 @@ krijgen daar het uiterlijk van die versie.
 - **Kleur alleen op de hoofdactie**, rechts. De rest is monochroom.
 - **Geen eigen achtergrond achter systeemonderdelen.** De titelbalk heeft
   alleen een scroll-edge: de paginakleur die naar de rand toe dekkend wordt.
+  Hij is dekkend achter de titel en de samenvattingsregel van Nieuw spel.
+- **Labels op getint glas zijn puur wit of zwart.** Elke andere kleur, ook
+  gebroken wit, mengt iOS met de tint; het label valt dan weg.
+  `NativeChrome.swift` kiest wit of zwart op basis van `onTint`.
+- **Achter een sheet dimt de app zoals iOS** (`kCupertinoModalBarrierColor`);
+  de donkerdere Material-dimming maakt het glas grauw.
+- **Het winstscherm houdt de balk**, met donker glas en zonder titel:
+  ongedaan maken is de weg terug na een verkeerde winnende worp.
 - **Hoge sheets zijn dekkend** en zitten vast aan de rand (spelregels);
   korte sheets zweven los en zijn glas.
 - **Standaardsymbolen**: SF Symbols op iOS, Material Icons elders.
@@ -57,6 +65,11 @@ Titels blijven in Flutter vanwege het merklettertype.
 UIKit volgt Reduce Transparency, Increase Contrast, Reduce Motion en de
 glasvoorkeur van de gebruiker vanzelf. Het thema dat in Kaato is gekozen
 wordt meegegeven, want dat kan afwijken van het systeem.
+
+Bekende beperking: verken je met VoiceOver het scherm met je vinger terwijl
+er inhoud onder de titelbalk is gescrold, dan kan iOS die inhoud voorlezen in
+plaats van de knop erboven. Gewoon tikken werkt; de knoppen staan ook in de
+veegvolgorde.
 
 ## Bewust niet
 

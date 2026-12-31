@@ -115,11 +115,16 @@ class FloatingChromeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (NativeChrome.isAvailable) {
-      return SizedBox.square(
-        dimension: kMinInteractiveDimension + 2 * NativeButtons.bleed,
-        child: NativeButtons(
-          buttons: [action.toNative('button')],
-          onAction: action.handle,
+      return Padding(
+        // With the bleed this is the 16 pt margin of a navigation bar, so
+        // the button lines up with the ones on other screens.
+        padding: const EdgeInsets.symmetric(horizontal: KaatoSpacing.sm),
+        child: SizedBox.square(
+          dimension: kMinInteractiveDimension + 2 * NativeButtons.bleed,
+          child: NativeButtons(
+            buttons: [action.toNative('button')],
+            onAction: action.handle,
+          ),
         ),
       );
     }

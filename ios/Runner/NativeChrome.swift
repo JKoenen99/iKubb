@@ -68,6 +68,15 @@ enum NativeChrome {
       blue: CGFloat(argb & 0xFF) / 255, alpha: CGFloat((argb >> 24) & 0xFF) / 255)
   }
 
+  /// White or black, whichever [value] is closest to. Tinted glass shows
+  /// only those two as they are: any other color, even a near-white one,
+  /// gets the vibrancy treatment and can fade into the tint.
+  static func labelColor(_ value: Any?) -> UIColor? {
+    var white: CGFloat = 0
+    guard let color = color(value), color.getWhite(&white, alpha: nil) else { return nil }
+    return white > 0.5 ? .white : .black
+  }
+
   static func image(_ value: Any?) -> UIImage? {
     (value as? String).flatMap { UIImage(systemName: $0) }
   }
@@ -158,6 +167,8 @@ private final class NativeChromePlatformView: NSObject, FlutterPlatformView {
 /// items in one shared glass group by itself. The title stays in Flutter
 /// (brand font), beneath this view.
 private final class BarContent: UIView, ChromeContent {
+  private static let rowHeight: CGFloat = 44
+
   private let bar = UINavigationBar()
   private let item = UINavigationItem()
   private let send: (String) -> Void
@@ -178,7 +189,9 @@ private final class BarContent: UIView, ChromeContent {
     NSLayoutConstraint.activate([
       bar.leadingAnchor.constraint(equalTo: leadingAnchor),
       bar.trailingAnchor.constraint(equalTo: trailingAnchor),
-      bar.centerYAnchor.constraint(equalTo: centerYAnchor),
+      // The buttons fill the top 44 pt; since iOS 26 the bar itself is
+      // taller, so centering the bar would put them above the middle.
+      bar.topAnchor.constraint(equalTo: centerYAnchor, constant: -Self.rowHeight / 2),
     ])
   }
 
@@ -299,7 +312,7 @@ private final class ButtonsContent: UIView, ChromeContent {
     if primary && enabled {
       // Disabled buttons keep the system's own dimmed colors.
       config.baseBackgroundColor = NativeChrome.color(spec["tint"])
-      config.baseForegroundColor = NativeChrome.color(spec["onTint"])
+      config.baseForegroundColor = NativeChrome.labelColor(spec["onTint"])
     } else if !primary {
       config.baseForegroundColor = .label
     }

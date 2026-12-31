@@ -125,6 +125,35 @@ void main() {
   );
 
   testWidgets(
+    'a sheet over the game leaves its Home button alone',
+    (tester) => onIPhone(tester, (uiKit) async {
+      await tester.tap(find.text('Quick start'));
+      await tester.pumpAndSettle();
+      String? leading() =>
+          uiKit.items('bar', 'leading').single['symbol'] as String?;
+      expect(leading(), 'house');
+
+      await uiKit.tap('bar', '0');
+      expect(find.text('Search the rules'), findsOneWidget);
+      expect(leading(), 'house');
+      await tester.tapAt(const Offset(200, 10));
+      await tester.pumpAndSettle();
+
+      await uiKit.tap('bar', 'leading');
+      expect(find.text('Quick start'), findsOneWidget);
+    }),
+  );
+
+  testWidgets(
+    'the status bar is dark text on the light page',
+    (tester) => onIPhone(tester, (uiKit) async {
+      await tester.tap(find.text('Quick start'));
+      await tester.pumpAndSettle();
+      expect(SystemChrome.latestStyle?.statusBarBrightness, Brightness.light);
+    }),
+  );
+
+  testWidgets(
     'unchanged chrome is not sent again',
     (tester) => onIPhone(tester, (uiKit) async {
       await tester.tap(find.text('Quick start'));

@@ -796,8 +796,13 @@ class _SummaryBar extends ConsumerWidget {
     );
     if (!LiquidGlass.isCupertino(context)) return bar;
     return Stack(
+      clipBehavior: Clip.none,
       children: [
-        const Positioned.fill(child: ScrollEdge(bottom: true)),
+        // Fades out above the bar, so the summary line stays readable.
+        const Positioned.fill(
+          top: -KaatoSpacing.xl,
+          child: ScrollEdge(bottom: true),
+        ),
         bar,
       ],
     );

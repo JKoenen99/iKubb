@@ -546,6 +546,7 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
                     'usually homeLeading(context); null gives Back',
                   ),
                   Prop('actions', 'List<ChromeAction>', 'one glass group'),
+                  Prop('scrollEdge', 'bool', 'false over the win overlay'),
                 ],
                 variants: [
                   Variant(

@@ -1,6 +1,11 @@
-import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
+import 'package:flutter/cupertino.dart'
+    show
+        CupertinoDynamicColor,
+        CupertinoPageTransitionsBuilder,
+        kCupertinoModalBarrierColor;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import 'palette.dart';
 import 'tokens.dart';
@@ -8,6 +13,16 @@ import 'typography.dart';
 
 /// Light and dark themes built from the [KaatoPalette] tokens.
 abstract final class KaatoTheme {
+  /// Status bar text that reads on a page of [brightness].
+  static SystemUiOverlayStyle statusBar(Brightness brightness) =>
+      SystemUiOverlayStyle(
+        // iOS names the background, Android the icons.
+        statusBarBrightness: brightness,
+        statusBarIconBrightness: brightness == Brightness.dark
+            ? Brightness.light
+            : Brightness.dark,
+      );
+
   static ThemeData get light => _base(
     const ColorScheme.light(
       primary: KaatoPalette.forest,
@@ -216,11 +231,18 @@ abstract final class KaatoTheme {
     ),
     // Sheets draw their own glass body; the Material behind is invisible.
     bottomSheetTheme: _cupertino
-        ? const BottomSheetThemeData(
+        ? BottomSheetThemeData(
             backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
+            // The system's own dimming. Material's is much darker and
+            // turns the glass of a half sheet gray.
+            modalBarrierColor: switch (kCupertinoModalBarrierColor) {
+              final CupertinoDynamicColor c =>
+                scheme.brightness == Brightness.dark ? c.darkColor : c.color,
+              final c => c,
+            },
             elevation: 0,
-            shape: RoundedRectangleBorder(),
+            shape: const RoundedRectangleBorder(),
           )
         : null,
     cardTheme: const CardThemeData(elevation: 0),
@@ -236,6 +258,9 @@ abstract final class KaatoTheme {
       surfaceTintColor: _cupertino ? Colors.transparent : null,
       scrolledUnderElevation: _cupertino ? 0 : null,
       centerTitle: _cupertino ? true : null,
+      // An AppBar derives this from its background, and takes a
+      // transparent one for black.
+      systemOverlayStyle: _cupertino ? statusBar(scheme.brightness) : null,
     ),
     textTheme: Typography.blackMountainView
         .copyWith(

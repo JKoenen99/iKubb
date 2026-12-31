@@ -18,6 +18,10 @@ commit onderaan Settings.
 - **Nieuw spel**: de lijst scrolt onder de startknop door, en die staat nu
   vrij van de thuisbalk.
 - **Spelregels tijdens het spel** openen als dekkend vel, beter leesbaar.
+- **Startknop tijdens het spel**: na het openen van de regels veranderde het
+  huisje in een pijl die niets deed. Dat is opgelost.
+- **Statusbalk leesbaar**: de klok was wit op de lichte achtergrond.
+- **Winstscherm**: geen donkere band of titel meer bovenin.
 
 ## 0.5.1 (9)
 

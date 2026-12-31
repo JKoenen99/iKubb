@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -76,52 +77,56 @@ class _ScoreboardShell extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => context.pop(),
-        child: Scaffold(
-          backgroundColor: KaatoPalette.forestDeep,
-          body: SafeArea(
-            child: Stack(
-              children: [
-                Align(
-                  alignment: Alignment.topRight,
-                  // Always on the dark field, whatever the app's theme.
-                  child: Theme(
-                    data: KaatoTheme.dark.copyWith(
-                      platform: Theme.of(context).platform,
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: KaatoTheme.statusBar(Brightness.dark),
+          child: Scaffold(
+            backgroundColor: KaatoPalette.forestDeep,
+            body: SafeArea(
+              child: Stack(
+                children: [
+                  if (winnerName != null)
+                    Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const VikingMascot(pose: MascotPose.cheer, size: 140),
+                          Text(
+                            l10n.winnerBanner(winnerName!),
+                            textAlign: TextAlign.center,
+                            style: KaatoType.heading(
+                              size: KaatoType.stepDisplay,
+                              color: KaatoPalette.birchLight,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    Row(
+                      children: [
+                        for (final column in columns) Expanded(child: column),
+                      ],
                     ),
-                    child: FloatingChromeButton(
-                      ChromeAction(
-                        label: l10n.closeLabel,
-                        icon: Icons.close,
-                        symbol: 'xmark',
-                        onPressed: () => context.pop(),
+                  // Last, so the glass floats above the columns.
+                  Align(
+                    alignment: Alignment.topRight,
+                    // Always on the dark field, whatever the app's theme.
+                    child: Theme(
+                      data: KaatoTheme.dark.copyWith(
+                        platform: Theme.of(context).platform,
+                      ),
+                      child: FloatingChromeButton(
+                        ChromeAction(
+                          label: l10n.closeLabel,
+                          icon: Icons.close,
+                          symbol: 'xmark',
+                          onPressed: () => context.pop(),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                if (winnerName != null)
-                  Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const VikingMascot(pose: MascotPose.cheer, size: 140),
-                        Text(
-                          l10n.winnerBanner(winnerName!),
-                          textAlign: TextAlign.center,
-                          style: KaatoType.heading(
-                            size: KaatoType.stepDisplay,
-                            color: KaatoPalette.birchLight,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                else
-                  Row(
-                    children: [
-                      for (final column in columns) Expanded(child: column),
-                    ],
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

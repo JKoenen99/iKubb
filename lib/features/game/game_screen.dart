@@ -23,6 +23,7 @@ import 'number_pad.dart';
 import 'pin_diagram.dart';
 import 'win_overlay.dart';
 import '../../theme/glass.dart';
+import '../../theme/kaato_theme.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/bottom_action_bar.dart';
 import '../../widgets/chrome_action.dart';
@@ -174,60 +175,74 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
 
+    // On iOS the win overlay runs beneath the bar. The bar stays, since
+    // undo is the way back from a mistaken winning throw, but it takes the
+    // look of the overlay, which is dark in both themes.
+    final overWin = game.winner != null && LiquidGlass.isCupertino(context);
+
     return KeepAwake(
       child: Scaffold(
         extendBodyBehindAppBar: LiquidGlass.isCupertino(context),
         // Three visible actions only (audit #4): rules and undo stay, the
         // rest lives in an overflow menu with labeled rows.
-        appBar: KaatoAppBar(
-          // The title names the screen, not the app (HIG).
-          title: Text(l10n.modeNumber),
-          leading: homeLeading(context),
-          actions: [
-            ChromeAction(
-              label: l10n.rules,
-              icon: Icons.help_outline,
-              symbol: 'questionmark',
-              onPressed: () => showRulesPanel(context),
-            ),
-            ChromeAction(
-              label: l10n.undo,
-              icon: Icons.undo,
-              symbol: 'arrow.uturn.backward',
-              onPressed: game.throws.isEmpty
-                  ? null
-                  : () {
-                      Haptics.light(ref);
-                      ref.read(gameControllerProvider.notifier).undo();
-                    },
-            ),
-            ChromeAction(
-              label: MaterialLocalizations.of(context).showMenuTooltip,
-              icon: Icons.adaptive.more,
-              symbol: 'ellipsis',
-              onPressed: null,
-              menu: [
-                ChromeMenuItem(
-                  label: l10n.scoreboardMode,
-                  icon: Icons.scoreboard_outlined,
-                  symbol: 'rectangle.split.2x1',
-                  onSelected: () => context.push('/scoreboard'),
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(kToolbarHeight),
+          child: Theme(
+            data: overWin
+                ? KaatoTheme.dark.copyWith(platform: Theme.of(context).platform)
+                : Theme.of(context),
+            child: KaatoAppBar(
+              // The title names the screen, not the app (HIG).
+              title: overWin ? null : Text(l10n.modeNumber),
+              scrollEdge: !overWin,
+              leading: homeLeading(context),
+              actions: [
+                ChromeAction(
+                  label: l10n.rules,
+                  icon: Icons.help_outline,
+                  symbol: 'questionmark',
+                  onPressed: () => showRulesPanel(context),
                 ),
-                ChromeMenuItem(
-                  label: l10n.stats,
-                  icon: Icons.bar_chart,
-                  symbol: 'chart.bar',
-                  onSelected: () => context.push('/stats'),
+                ChromeAction(
+                  label: l10n.undo,
+                  icon: Icons.undo,
+                  symbol: 'arrow.uturn.backward',
+                  onPressed: game.throws.isEmpty
+                      ? null
+                      : () {
+                          Haptics.light(ref);
+                          ref.read(gameControllerProvider.notifier).undo();
+                        },
                 ),
-                ChromeMenuItem(
-                  label: l10n.newGame,
-                  icon: Icons.restart_alt,
-                  symbol: 'arrow.counterclockwise',
-                  onSelected: _confirmNewGame,
+                ChromeAction(
+                  label: MaterialLocalizations.of(context).showMenuTooltip,
+                  icon: Icons.adaptive.more,
+                  symbol: 'ellipsis',
+                  onPressed: null,
+                  menu: [
+                    ChromeMenuItem(
+                      label: l10n.scoreboardMode,
+                      icon: Icons.scoreboard_outlined,
+                      symbol: 'rectangle.split.2x1',
+                      onSelected: () => context.push('/scoreboard'),
+                    ),
+                    ChromeMenuItem(
+                      label: l10n.stats,
+                      icon: Icons.bar_chart,
+                      symbol: 'chart.bar',
+                      onSelected: () => context.push('/stats'),
+                    ),
+                    ChromeMenuItem(
+                      label: l10n.newGame,
+                      icon: Icons.restart_alt,
+                      symbol: 'arrow.counterclockwise',
+                      onSelected: _confirmNewGame,
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
         body: Stack(
           fit: StackFit.expand,
