@@ -4,6 +4,18 @@ Versies volgen `MAJOR.MINOR.PATCH+BUILD` uit `pubspec.yaml`; de regels
 staan in `AGENTS.md`. De app toont de versie en
 commit onderaan Settings.
 
+## 0.7.0 (12)
+
+- **Rustigere spelregels**: de onderwerpen staan op één kaart met dunne
+  lijnen ertussen, zoals de lijsten van Apple. Een onderwerp klapt open op
+  zijn plek, zonder losse kaarten erin en zonder tweede knop voor details.
+- **Actieve huisregels** staan als drie nette regels onder de onderwerpen,
+  in plaats van als knoppen bovenaan.
+- **Nieuwe iconen op Spelregels** uit Phosphor: dunne, ronde lijnen, met
+  een spar voor het veld en een werper voor het gooien.
+- **Licenties**: het lettertype en de iconenset staan nu ook in de lijst
+  met licenties.
+
 ## 0.6.0 (11)
 
 Build 10 is dezelfde glass-versie zonder de nieuwe hoofdafbeelding en is

@@ -414,9 +414,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get showDetails => 'Lisätietoja';
-
-  @override
   String get opensRuleHint => 'Avaa säännön';
 
   @override

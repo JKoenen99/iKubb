@@ -1,7 +1,7 @@
 name: kaato
 description: "Kaato - the number kubb scoreboard. Scandinavian modern, Viking soul."
 publish_to: 'none'
-version: 0.6.0+11
+version: 0.7.0+12
 
 environment:
   sdk: ^3.13.0
@@ -35,7 +35,15 @@ flutter:
   generate: true
   assets:
     - assets/character/
+    # Shown on the licenses page (main.dart).
+    - assets/fonts/Baloo2-OFL.txt
+    - assets/fonts/Phosphor-LICENSE.txt
   fonts:
     - family: Baloo2
       fonts:
         - asset: assets/fonts/Baloo2.ttf
+    # Phosphor Icons 2.1, regular weight (MIT). Release builds keep only the
+    # glyphs named in lib/theme/icons.dart.
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/Phosphor.ttf

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaato/app.dart';
+import 'package:kaato/features/rules/rules_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_utils.dart';
@@ -32,13 +33,48 @@ void main() {
     expect(find.text('Overshoot & reset'), findsOneWidget);
     expect(find.text('The formation'), findsNothing);
 
-    // Active house rules of the current game shown inline.
-    expect(find.text('Target score: 50'), findsOneWidget);
-
     // Expanding a category reveals its rule cards.
     await tester.tap(find.text('Setup & field'));
     await tester.pumpAndSettle();
     expect(find.text('The formation'), findsOneWidget);
+
+    // And closes again in place.
+    await tester.tap(find.text('Setup & field'));
+    await tester.pumpAndSettle();
+    expect(find.text('The formation'), findsNothing);
+
+    // The house rules of the current game, below the categories.
+    await tester.scrollUntilVisible(
+      find.text('Target score'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(RulesView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('50'), findsOneWidget);
+    expect(find.text('Back to 25'), findsOneWidget);
+  });
+
+  testWidgets('category rows announce whether they are open', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpToGame(tester);
+    await tester.tap(find.byIcon(Icons.help_outline));
+    await tester.pumpAndSettle();
+
+    final row = find.bySemanticsLabel('Setup & field');
+    expect(
+      tester.getSemantics(row),
+      isSemantics(isButton: true, hasExpandedState: true, isExpanded: false),
+    );
+    await tester.tap(find.text('Setup & field'));
+    await tester.pumpAndSettle();
+    expect(tester.getSemantics(row), isSemantics(isExpanded: true));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    handle.dispose();
   });
 
   testWidgets('search flattens to matching rule cards', (tester) async {

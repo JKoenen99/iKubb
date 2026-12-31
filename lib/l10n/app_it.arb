@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Questa partita sarà rimossa dalla cronologia.",
   "playerN": "Giocatore {n}",
   "removePlayer": "Rimuovi {name}",
-  "showDetails": "Più dettagli",
   "opensRuleHint": "Apre la regola",
   "clearSearch": "Cancella ricerca",
   "scoredAnnouncement": "{name} segna {points}, ora a {total}",

@@ -42,7 +42,9 @@ krijgen daar het uiterlijk van die versie.
   ongedaan maken is de weg terug na een verkeerde winnende worp.
 - **Hoge sheets zijn dekkend** en zitten vast aan de rand (spelregels);
   korte sheets zweven los en zijn glas.
-- **Standaardsymbolen**: SF Symbols op iOS, Material Icons elders.
+- **Standaardsymbolen** in knoppen en balken: SF Symbols op iOS, Material
+  Icons elders. Iconen in de content van Spelregels komen uit Phosphor
+  (`lib/theme/icons.dart`).
 
 ## Opbouw
 

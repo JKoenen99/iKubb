@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/icons.dart';
 
-/// One rule: a short scannable card, with edge cases behind [detail]
-/// (second level of disclosure) and an optional pin-formation diagram.
+/// One rule: a title and at most two sentences, with an edge case or
+/// example in [detail] and an optional illustration (rule_illustrations.dart).
 class RuleCard {
   const RuleCard({
     required this.id,
@@ -18,7 +19,7 @@ class RuleCard {
   final String? detail;
 }
 
-/// A collapsed category row: icon + title, expanding to its rule cards.
+/// A collapsed category row: icon + title, expanding to its rules.
 class RuleCategory {
   const RuleCategory({
     required this.id,
@@ -49,7 +50,7 @@ abstract final class RuleCategoryIds {
 List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   RuleCategory(
     id: RuleCategoryIds.setup,
-    icon: Icons.grid_view_rounded,
+    icon: KaatoIcons.evergreen,
     title: l10n.catSetup,
     cards: [
       RuleCard(
@@ -66,7 +67,7 @@ List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   ),
   RuleCategory(
     id: RuleCategoryIds.throwing,
-    icon: Icons.sports_handball,
+    icon: KaatoIcons.throwing,
     title: l10n.catThrowing,
     cards: [
       RuleCard(
@@ -83,7 +84,7 @@ List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   ),
   RuleCategory(
     id: RuleCategoryIds.scoring,
-    icon: Icons.tag,
+    icon: KaatoIcons.hash,
     title: l10n.catScoring,
     cards: [
       RuleCard(
@@ -106,7 +107,7 @@ List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   ),
   RuleCategory(
     id: RuleCategoryIds.overshoot,
-    icon: Icons.u_turn_left,
+    icon: KaatoIcons.fallBack,
     title: l10n.catOvershoot,
     cards: [
       RuleCard(
@@ -119,7 +120,7 @@ List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   ),
   RuleCategory(
     id: RuleCategoryIds.misses,
-    icon: Icons.do_not_disturb_on_outlined,
+    icon: KaatoIcons.miss,
     title: l10n.catMisses,
     cards: [
       RuleCard(
@@ -132,7 +133,7 @@ List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   ),
   RuleCategory(
     id: RuleCategoryIds.winning,
-    icon: Icons.emoji_events_outlined,
+    icon: KaatoIcons.trophy,
     title: l10n.catWinning,
     cards: [
       RuleCard(
@@ -149,7 +150,7 @@ List<RuleCategory> buildRulesContent(AppLocalizations l10n) => [
   ),
   RuleCategory(
     id: RuleCategoryIds.teams,
-    icon: Icons.groups_outlined,
+    icon: KaatoIcons.teams,
     title: l10n.catTeams,
     cards: [
       RuleCard(

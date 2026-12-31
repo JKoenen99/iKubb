@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/palette.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
@@ -12,6 +13,7 @@ import '../../widgets/adaptive_choice.dart';
 import '../../widgets/celebration.dart';
 import '../../widgets/confetti.dart';
 import '../../widgets/confirm_dialog.dart';
+import '../../widgets/disclosure_group.dart';
 import '../../widgets/dot_row.dart';
 import '../../widgets/form_cards.dart';
 import '../../widgets/home_leading.dart';
@@ -1413,6 +1415,59 @@ class _DesignSystemScreenState extends ConsumerState<DesignSystemScreen> {
             ),
           ),
         ],
+      ),
+      Story(
+        name: 'GroupedCard · DisclosureRow · ValueRow',
+        source: 'widgets/disclosure_group.dart',
+        summary:
+            'Rows on one card with a hairline between them, after the inset '
+            'grouped list of iOS. DisclosureRow opens in place like '
+            'DisclosureGroup: chevron right when closed, down when open. '
+            'ValueRow is a label with its value.',
+        usedIn: 'Rules',
+        props: const [
+          Prop('children', 'List<Widget>', 'GroupedCard: the rows'),
+          Prop('dividerIndent', 'double', 'GroupedCard: where the line starts'),
+          Prop('expanded / onToggle', '', 'DisclosureRow: held by the parent'),
+          Prop('child', 'Widget', 'DisclosureRow: plain content, no card'),
+          Prop('label / value', 'String', 'ValueRow'),
+        ],
+        variants: [
+          Variant(
+            'Closed · open',
+            GroupedCard(
+              dividerIndent: DisclosureRow.textInset,
+              children: [
+                DisclosureRow(
+                  icon: KaatoIcons.evergreen,
+                  title: l10n.catSetup,
+                  expanded: false,
+                  onToggle: () {},
+                  child: const SizedBox.shrink(),
+                ),
+                DisclosureRow(
+                  icon: KaatoIcons.throwing,
+                  title: l10n.catThrowing,
+                  expanded: true,
+                  onToggle: () {},
+                  child: Text(l10n.ruleUnderhandBody),
+                ),
+              ],
+            ),
+          ),
+          Variant(
+            'Label and value',
+            GroupedCard(
+              children: [
+                ValueRow(label: l10n.targetScore, value: '50'),
+                ValueRow(label: l10n.eliminationRule, value: '3'),
+              ],
+            ),
+          ),
+        ],
+        a11y:
+            'DisclosureRow is one button that announces expanded or '
+            'collapsed, at least 48 pt high; ValueRow reads as one item.',
       ),
       Story(
         name: 'ActiveSideCard · ColorDotName',

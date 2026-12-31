@@ -415,9 +415,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get showDetails => 'Fler detaljer';
-
-  @override
   String get opensRuleHint => 'Öppnar regeln';
 
   @override

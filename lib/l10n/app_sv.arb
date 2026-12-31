@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Det här spelet tas bort från din historik.",
   "playerN": "Spelare {n}",
   "removePlayer": "Ta bort {name}",
-  "showDetails": "Fler detaljer",
   "opensRuleHint": "Öppnar regeln",
   "clearSearch": "Rensa sökning",
   "scoredAnnouncement": "{name} gör {points}, nu på {total}",

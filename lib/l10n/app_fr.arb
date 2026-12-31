@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Cette partie sera retirée de votre historique.",
   "playerN": "Joueur {n}",
   "removePlayer": "Retirer {name}",
-  "showDetails": "Plus de détails",
   "opensRuleHint": "Ouvre la règle",
   "clearSearch": "Effacer la recherche",
   "scoredAnnouncement": "{name} marque {points}, désormais à {total}",

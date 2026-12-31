@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Dit spel wordt uit je geschiedenis verwijderd.",
   "playerN": "Speler {n}",
   "removePlayer": "{name} verwijderen",
-  "showDetails": "Meer details",
   "opensRuleHint": "Opent de regel",
   "clearSearch": "Zoekopdracht wissen",
   "scoredAnnouncement": "{name} scoort {points}, nu op {total}",

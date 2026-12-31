@@ -7,8 +7,11 @@ import '../game/game_controller.dart';
 import 'rule_illustrations.dart';
 import 'rules_content.dart';
 import '../../theme/glass.dart';
+import '../../theme/icons.dart';
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
+import '../../widgets/disclosure_group.dart';
+import '../../widgets/section_header.dart';
 
 /// Opens the rules reference as a slide-over panel — reachable from any
 /// screen so nobody leaves a game to settle an argument (SPEC.md §3.6).
@@ -37,9 +40,9 @@ Future<void> showRulesPanel(BuildContext context, {String? categoryId}) {
   );
 }
 
-/// The categorized rules reference. Progressive disclosure throughout:
-/// collapsed category rows → short rule cards → edge-case details. Search
-/// flattens everything into matching cards only.
+/// The categorized rules reference, laid out like an iOS grouped list: one
+/// card of category rows that open in place, and the house rules in play
+/// below it. Search flattens the categories into the matching rules.
 class RulesView extends ConsumerStatefulWidget {
   const RulesView({super.key, this.scrollController, this.initialCategoryId});
 
@@ -53,6 +56,7 @@ class RulesView extends ConsumerStatefulWidget {
 class _RulesViewState extends ConsumerState<RulesView> {
   final _searchController = TextEditingController();
   String _query = '';
+  late final _expanded = <String>{?widget.initialCategoryId};
 
   @override
   void dispose() {
@@ -101,13 +105,13 @@ class _RulesViewState extends ConsumerState<RulesView> {
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: l10n.rulesSearchHint,
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: const Icon(KaatoIcons.search),
             // A clear affordance, also the way out of "no results".
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
                     tooltip: l10n.clearSearch,
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(KaatoIcons.close),
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _query = '');
@@ -116,141 +120,126 @@ class _RulesViewState extends ConsumerState<RulesView> {
           ),
           onChanged: (v) => setState(() => _query = v),
         ),
-        const SizedBox(height: KaatoSpacing.md),
-        _ActiveRulesChips(
-          values: _numberRuleChips(
-            ref.watch(gameControllerProvider).rules,
-            l10n,
-          ),
-        ),
-        const SizedBox(height: KaatoSpacing.sm),
-        if (query.isNotEmpty) ...[
+        const SizedBox(height: KaatoSpacing.lg),
+        if (query.isNotEmpty)
           if (searchResults.isEmpty)
             Padding(
               padding: const EdgeInsets.all(KaatoSpacing.xl),
               child: Text(l10n.rulesNoResults, textAlign: TextAlign.center),
             )
           else
-            for (final card in searchResults) _RuleCardTile(card: card),
-        ] else
-          for (final category in categories)
-            ExpansionTile(
-              key: PageStorageKey(category.id),
-              leading: Icon(
-                category.icon,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              title: Text(category.title, style: KaatoType.strong),
-              initiallyExpanded: category.id == widget.initialCategoryId,
+            GroupedCard(
               children: [
-                for (final card in category.cards) _RuleCardTile(card: card),
+                for (final card in searchResults)
+                  Padding(
+                    padding: const EdgeInsets.all(KaatoSpacing.lg),
+                    child: _Rule(card: card),
+                  ),
               ],
-            ),
+            )
+        else ...[
+          GroupedCard(
+            dividerIndent: DisclosureRow.textInset,
+            children: [
+              for (final category in categories)
+                DisclosureRow(
+                  icon: category.icon,
+                  title: category.title,
+                  expanded: _expanded.contains(category.id),
+                  onToggle: () => setState(() {
+                    if (!_expanded.remove(category.id)) {
+                      _expanded.add(category.id);
+                    }
+                  }),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, card) in category.cards.indexed) ...[
+                        if (i > 0) const SizedBox(height: KaatoSpacing.xl),
+                        _Rule(card: card),
+                      ],
+                    ],
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: KaatoSpacing.xl),
+          SectionHeader(l10n.activeRulesLabel),
+          const SizedBox(height: KaatoSpacing.sm),
+          _ActiveRules(rules: ref.watch(gameControllerProvider).rules),
+        ],
       ],
     );
   }
 }
 
-/// The active house rules, inline — the reference always matches the
-/// game being played.
-List<String> _numberRuleChips(GameRules rules, AppLocalizations l10n) {
-  final policyLabel = switch (rules.overshootPolicy) {
-    OvershootPolicy.resetToFixed => l10n.policyReset(rules.overshootResetValue),
-    OvershootPolicy.resetToHalfTarget =>
-      '${l10n.policyHalf} (${rules.overshootResult()})',
-    OvershootPolicy.none => l10n.policyNone,
-  };
-  return [
-    '${l10n.targetScore}: ${rules.targetScore}',
-    policyLabel,
-    rules.eliminationEnabled
-        ? '${l10n.eliminationRule}: ${rules.missLimit}'
-        : '${l10n.eliminationRule}: ${l10n.offLabel}',
-  ];
-}
+/// The active house rules, label and value per row: the reference always
+/// matches the game being played.
+class _ActiveRules extends StatelessWidget {
+  const _ActiveRules({required this.rules});
 
-class _ActiveRulesChips extends StatelessWidget {
-  const _ActiveRulesChips({required this.values});
-
-  final List<String> values;
+  final GameRules rules;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Wrap(
-      spacing: KaatoSpacing.sm,
-      runSpacing: KaatoSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    final policy = switch (rules.overshootPolicy) {
+      OvershootPolicy.resetToFixed => l10n.policyReset(
+        rules.overshootResetValue,
+      ),
+      OvershootPolicy.resetToHalfTarget =>
+        '${l10n.policyHalf} (${rules.overshootResult()})',
+      OvershootPolicy.none => l10n.policyNone,
+    };
+    return GroupedCard(
       children: [
-        Text(
-          l10n.activeRulesLabel,
-          style: Theme.of(context).textTheme.labelLarge,
+        ValueRow(label: l10n.targetScore, value: '${rules.targetScore}'),
+        ValueRow(label: l10n.catOvershoot, value: policy),
+        ValueRow(
+          label: l10n.eliminationRule,
+          value: rules.eliminationEnabled
+              ? '${rules.missLimit}'
+              : l10n.offLabel,
         ),
-        for (final value in values) Chip(label: Text(value)),
       ],
     );
   }
 }
 
-class _RuleCardTile extends StatelessWidget {
-  const _RuleCardTile({required this.card});
+/// One rule as plain text on the card it sits on: no box of its own, and
+/// the detail in view, because opening the category already asked for it.
+class _Rule extends StatelessWidget {
+  const _Rule({required this.card});
 
   final RuleCard card;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      elevation: 0,
-      color: scheme.surfaceContainerHighest,
-      margin: const EdgeInsets.symmetric(vertical: KaatoSpacing.xs),
-      child: Padding(
-        padding: const EdgeInsets.all(KaatoSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Illustrations are decorative: the title and body carry the
-            // rule, so VoiceOver skips the drawn numbers and initials.
-            if (ruleIllustration(card.id) case final illustration?)
-              ExcludeSemantics(
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                    bottom: KaatoSpacing.md,
-                    top: KaatoSpacing.xxs,
-                  ),
-                  child: Center(child: illustration),
-                ),
+    final quiet = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: KaatoAlpha.faded);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(card.title, style: KaatoType.emphasis),
+        const SizedBox(height: KaatoSpacing.xs),
+        Text(card.body, style: TextStyle(color: quiet)),
+        if (card.detail case final detail?) ...[
+          const SizedBox(height: KaatoSpacing.xs),
+          Text(detail, style: TextStyle(color: quiet)),
+        ],
+        // Illustrations are decorative: the title and body carry the rule,
+        // so VoiceOver skips the drawn numbers and initials.
+        if (ruleIllustration(card.id) case final illustration?)
+          ExcludeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.only(top: KaatoSpacing.lg),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: illustration,
               ),
-            Text(card.title, style: KaatoType.strong),
-            const SizedBox(height: KaatoSpacing.xs),
-            Text(card.body),
-            if (card.detail != null)
-              Theme(
-                data: Theme.of(context)
-                    .copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  dense: true,
-                  // A named control, not a bare icon (HIG / WCAG 4.1.2).
-                  title: Text(
-                    AppLocalizations.of(context)!.showDetails,
-                    style: Theme.of(context).textTheme.labelLarge
-                        ?.copyWith(color: scheme.primary),
-                  ),
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: KaatoSpacing.sm),
-                        child: Text(card.detail!),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      ),
+            ),
+          ),
+      ],
     );
   }
 }

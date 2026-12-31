@@ -414,9 +414,6 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get showDetails => 'Flere detaljer';
-
-  @override
   String get opensRuleHint => 'Åbner reglen';
 
   @override

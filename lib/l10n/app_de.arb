@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Dieses Spiel wird aus deinem Verlauf entfernt.",
   "playerN": "Spieler {n}",
   "removePlayer": "{name} entfernen",
-  "showDetails": "Mehr Details",
   "opensRuleHint": "Öffnet die Regel",
   "clearSearch": "Suche löschen",
   "scoredAnnouncement": "{name} wirft {points}, jetzt bei {total}",

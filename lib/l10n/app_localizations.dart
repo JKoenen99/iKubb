@@ -852,12 +852,6 @@ abstract class AppLocalizations {
   /// **'Remove {name}'**
   String removePlayer(String name);
 
-  /// No description provided for @showDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'More details'**
-  String get showDetails;
-
   /// No description provided for @opensRuleHint.
   ///
   /// In en, this message translates to:

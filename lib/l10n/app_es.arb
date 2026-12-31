@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Esta partida se eliminará de tu historial.",
   "playerN": "Jugador {n}",
   "removePlayer": "Quitar a {name}",
-  "showDetails": "Más detalles",
   "opensRuleHint": "Abre la regla",
   "clearSearch": "Borrar búsqueda",
   "scoredAnnouncement": "{name} anota {points}, ahora con {total}",

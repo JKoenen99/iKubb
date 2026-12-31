@@ -123,7 +123,6 @@
   "deleteGameConfirmBody": "Tämä peli poistetaan historiastasi.",
   "playerN": "Pelaaja {n}",
   "removePlayer": "Poista {name}",
-  "showDetails": "Lisätietoja",
   "opensRuleHint": "Avaa säännön",
   "clearSearch": "Tyhjennä haku",
   "scoredAnnouncement": "{name} heittää {points}, nyt {total}",

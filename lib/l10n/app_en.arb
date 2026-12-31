@@ -206,7 +206,6 @@
       }
     }
   },
-  "showDetails": "More details",
   "opensRuleHint": "Opens the rule",
   "clearSearch": "Clear search",
   "scoredAnnouncement": "{name} scores {points}, now at {total}",

@@ -98,7 +98,7 @@ through the other's path.
 - **House rules:** steppers for the target, the overshoot reset ("back
   to", 0 = no penalty) and the miss limit (0 = no elimination), with a
   Reset to classic. On phones they sit behind one row with a one-line
-  summary. Active house rules appear as chips in the rules panel.
+  summary. Active house rules are listed in the rules panel.
 - **Turn order:** shuffle button or drag the avatar to reorder.
 - **Summary bar:** the player count, the rules in one line and the Start
   button; it says what is missing when the game cannot start yet.
@@ -180,18 +180,19 @@ never reads a wall of text to find one rule:
 
 - Rules are **neatly categorized**: Setup & field · Throwing · Scoring ·
   Overshoot & reset · Misses & elimination · Winning · Teams. Each category
-  is a collapsed row with an icon; the rule cards inside carry the
-  illustrations.
-- Tapping a category expands short, scannable rule cards — **one rule = one
-  card**, at most two sentences plus a diagram. A second "detail"
-  disclosure holds edge cases (e.g. leaning pins don't count).
+  is a collapsed row with an icon, all on one card like an iOS grouped
+  list.
+- Tapping a category opens it in place: per rule a title, at most two
+  sentences and a diagram, as plain text without a box of its own. That is
+  the only level of disclosure; an edge case or example is simply the last
+  line of its rule.
 - **Contextual deep links:** the miss-streak dots open the panel on the
   misses category, already expanded. The same link from the overshoot
   warning and the elimination banner is *(planned)*.
 - **Search** field at the top of the panel for direct lookup.
-- The panel shows the **active house rules** of the current game inline
-  ("Target: 50 · Overshoot → 25 · Elimination: on"), so the reference
-  always matches the game being played.
+- The panel shows the **active house rules** of the current game in a
+  second group below the categories (target, overshoot, elimination), so
+  the reference always matches the game being played.
 - The same categorized content powers the onboarding tour — one source of
   truth.
 

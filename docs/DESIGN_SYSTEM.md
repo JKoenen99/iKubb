@@ -45,7 +45,8 @@ Componenten, per sectie:
   StepperCard; ChoiceCard (beschikbaar, nu in geen scherm gebruikt);
   StarRating.
 - **Cards & tiles**: FormCard en FormLabel; SettingCard; de
-  Settings-tegels; ActiveSideCard en ColorDotName.
+  Settings-tegels; GroupedCard, DisclosureRow en ValueRow (uitklaplijst
+  op één kaart, Spelregels); ActiveSideCard en ColorDotName.
 - **Players & teams**: AvatarCircle; TintPill; RecentChip; de spelerrij
   en de teamkaart (composities).
 - **Status & numbers**: DotRow; RollingNumber; CelebrationBanner;
